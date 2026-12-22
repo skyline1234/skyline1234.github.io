@@ -27,7 +27,7 @@ function render() {
   el('date').textContent = format(day,{dateStyle:'full'})
   statusText()
   renderCalendar()
-  el('level').textContent = t(['不推荐','普通推荐','强烈推荐'],['Unfavourable','Moderate','Favourable'])[level]
+  el('level').textContent = level === 2 ? t('强烈推荐','Strongly recommended') : t('不推荐','Not recommended')
   el('score').textContent = t('模型评分 ','Model score ')+score.toFixed(3)
   el('target').textContent = t('预测山谷上方是否会出现持续至少 1 小时的完整云海。','Will a continuous blanket of clouds fill the valley below the peaks for at least one hour?')
   const issued = format(issue,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})

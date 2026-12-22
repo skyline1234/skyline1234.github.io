@@ -16,8 +16,8 @@ function renderCalendar() {
   const labels = {
     hit: t('有云海 · 正确','Cloud sea · Correct'),
     clear: t('无云海 · 正确','No cloud sea · Correct'),
-    falseAlarm: t('误报','False alarm'),
-    miss: t('漏报','Miss'),
+    falseAlarm: t('无云海 · 误报','No cloud sea · False alarm'),
+    miss: t('有云海 · 漏报','Cloud sea · Miss'),
     pending: t('待验证','Unverified'),
     empty: t('无预测','No forecast')
   }
@@ -59,7 +59,7 @@ function renderCalendar() {
     span.style.gridRow = row
     grid.append(span)
   }
-  t(['一','三','五','日'],['Mon','Wed','Fri','Sun']).forEach((name,i)=>label(name,1,2+2*i))
+  t(['一','二','三','四','五','六','日'],['Mon','Tue','Wed','Thu','Fri','Sat','Sun']).forEach((name,i)=>label(name,1,2+i))
   const cells = []
   function select(button) {
     const old = grid.querySelector('[aria-pressed=true]')
@@ -113,8 +113,8 @@ function renderCalendar() {
     return span
   }))
   el('rules').textContent = t(
-    '点击方块查看当天结果。普通推荐和强烈推荐均视为预测有云海，不推荐视为预测无云海。两种预测与观测一致都算正确。待验证和无预测的日期不计入准确率。',
-    'Select a square for details. Moderate and favourable ratings predict a cloud sea. Unfavourable predicts none. Both correct outcomes count. Unverified days and days without forecasts are excluded.'
+    '黄色表示实际有云海，灰色表示实际无云海。✓ 表示预测正确，× 表示预测错误。仅强烈推荐算预测有云海，其余均算预测无云海。待验证和无预测的日期不计入准确率。',
+    'Yellow means a cloud sea occurred, grey means none. ✓ marks a correct forecast and × an error. Only a strong recommendation predicts a cloud sea. Days without a forecast or verified observation are excluded.'
   )
   if(year===2026) el('rules').textContent += t(
     ' 1 月 1 日至 12 月 21 日为历史回测，12 月 23 日起为正式预报。',
