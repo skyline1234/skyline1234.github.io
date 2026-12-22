@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CloudSea · Wank 云海预报</title>
   <meta name="description" content="Wank 云海预报与山谷逐小时天气。Sea of clouds forecast for Wank in the Bavarian Alps.">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script defer src="forecast.js?v=3"></script>
   <script defer src="calendar.js?v=3"></script>
-  <script defer src="page.js?v=3"></script>
+  <script defer src="page.js?v=6"></script>
 </head>
 <body>
   <header>
@@ -18,16 +18,25 @@
   </header>
   <main>
     <section class="hero">
-      <p class="location" id="place"></p>
-      <h1 id="title"></h1>
-      <p id="date"></p>
-      <p id="archive" hidden></p>
-      <div class="result"><strong id="level"></strong><span id="score"></span></div>
-      <p id="target"></p>
+      <div class="forecast-copy">
+        <p class="location" id="place"></p>
+        <h1 id="title"></h1>
+        <p id="date"></p>
+        <p id="archive" hidden></p>
+        <div class="result"><strong id="level"></strong><span id="score"></span></div>
+        <p id="target"></p>
+      </div>
+      <button id="comparison" type="button" aria-label="查看无云海的山谷" aria-pressed="false">
+        <img src="wank-20191228.jpg" alt="" width="1200" height="675">
+        <img src="wank-20191229.jpg" alt="" width="1200" height="675">
+      </button>
     </section>
     <div class="meta">
       <p id="stamp"></p>
-      <a class="credit" href="https://www.foto-webcam.eu/webcam/wank/2019/12/28/0900" target="_blank" rel="noopener">Foto-Webcam.eu · Wank · 2019-12-28 09:00 ↗</a>
+      <div class="credit">Foto-Webcam.eu · Wank ·
+        <a href="https://www.foto-webcam.eu/webcam/wank/2019/12/28/0900" target="_blank" rel="noopener">2019-12-28 09:00 ↗</a> /
+        <a href="https://www.foto-webcam.eu/webcam/wank/2019/12/29/1400" target="_blank" rel="noopener">12-29 14:00 ↗</a>
+      </div>
     </div>
     <noscript>请启用 JavaScript 查看预报。Please enable JavaScript to view the forecast.</noscript>
     <section>

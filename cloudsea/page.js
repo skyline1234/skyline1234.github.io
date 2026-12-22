@@ -9,6 +9,23 @@ slider.max = hours.length - 1
 slider.value = Math.floor(hours.length/2)
 const clock = h => String(h).padStart(2,'0')+':00'
 
+const hero = document.querySelector('.hero')
+const comparison = el('comparison')
+function showValley(visible) {
+  comparison.setAttribute('aria-pressed', visible)
+}
+hero.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') showValley(true)
+})
+hero.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse') showValley(false)
+})
+comparison.addEventListener('click', event => {
+  // On desktop the pointer alone controls the view. Taps and keyboard clicks toggle it.
+  if (event.detail && event.pointerType === 'mouse') return
+  showValley(comparison.getAttribute('aria-pressed') !== 'true')
+})
+
 function statusText() {
   const expired = Date.now() >= Date.parse(end)
   el('archive').hidden = !expired
@@ -21,6 +38,7 @@ function render() {
   const format = (date,options) => new Date(date).toLocaleDateString(locale,{timeZone:'Europe/Berlin', ...options})
   el('back').textContent = t('个人主页','Home')
   el('lang').textContent = t('English','中文')
+  comparison.setAttribute('aria-label', t('查看无云海的山谷','Show the valley without a cloud sea'))
   el('place').textContent = t('德国 · 巴伐利亚阿尔卑斯山','Bavarian Alps, Germany')
   el('title').textContent = t('Wank 云海预报','Wank cloud sea forecast')
   document.title = 'CloudSea · '+el('title').textContent
@@ -29,7 +47,7 @@ function render() {
   renderCalendar()
   el('level').textContent = level === 2 ? t('强烈推荐','Strongly recommended') : t('不推荐','Not recommended')
   el('score').textContent = t('模型评分 ','Model score ')+score.toFixed(3)
-  el('target').textContent = t('预测山谷上方是否会出现持续至少 1 小时的完整云海。','Will a continuous blanket of clouds fill the valley below the peaks for at least one hour?')
+  el('target').textContent = t('预测完整云海能否持续至少 1 小时。','Will a continuous blanket of clouds fill the valley below the peaks for at least one hour?')
   const issued = format(issue,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
   el('stamp').textContent = t('起报时间 '+issued+' · 柏林当地时间 · 评分不代表概率','Issued '+issued+' · Berlin time · The score is not a probability.')
   el('hourly').textContent = t('山谷逐小时预报','Hourly valley forecast')
