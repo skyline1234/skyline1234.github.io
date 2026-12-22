@@ -1,0 +1,5 @@
+# Local source material and forecast exporter
+/*.pdf
+/*.key
+/export_cloudsea.py
+/cloudsea/forecast.tmp

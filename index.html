@@ -1,911 +1,265 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Xueying Zheng - Astrophysics, Scientific Computing and Data Science">
-<title>Xueying Zheng | Personal Website</title>
-
-<style>
-:root {
-    --background: #fafaf9;
-    --text: #263238;
-    --muted: #687681;
-    --accent: #24577a;
-    --border: #e0e5e9;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-a {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-/* Navigation */
-
-header {
-    position: sticky;
-    top: 0;
-    background: rgba(250,250,249,0.96);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(12px);
-    z-index: 100;
-}
-
-nav {
-    max-width: 1080px;
-    margin: auto;
-    padding: 18px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-.brand {
-    font-size: 19px;
-    font-weight: 650;
-    color: var(--text);
-}
-
-.nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-}
-
-.nav-links a {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* Main layout */
-
-main {
-    max-width: 1080px;
-    margin: auto;
-    padding: 55px 24px;
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 65px;
-}
-
-/* Profile sidebar */
-
-.profile {
-    position: sticky;
-    top: 115px;
-    align-self: start;
-}
-
-.profile-photo {
-    width: 185px;
-    height: 185px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-}
-
-.profile h2 {
-    font-size: 23px;
-    margin: 18px 0 4px;
-}
-
-.profile p {
-    color: var(--muted);
-    font-size: 14px;
-    margin: 5px 0;
-}
-
-.social-links {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-top: 24px;
-    font-size: 14px;
-}
-
-/* Content */
-
-section {
-    margin-bottom: 48px;
-}
-
-h1 {
-    font-size: 36px;
-    letter-spacing: -1.2px;
-    line-height: 1.3;
-    margin: 0 0 10px;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 17px;
-    margin-bottom: 24px;
-}
-
-section h2 {
-    font-size: 23px;
-    font-weight: 600;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 24px;
-}
-
-h3 {
-    font-size: 17px;
-    margin: 0 0 5px;
-}
-
-p {
-    margin: 10px 0 16px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    padding: 24px 0;
-    margin-top: 15px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-
-.stat-number {
-    font-size: 28px;
-    font-weight: 650;
-    color: var(--accent);
-}
-
-.stat-label {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* Timeline */
-
-.timeline-item {
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 20px;
-    margin-bottom: 26px;
-}
-
-.date {
-    color: var(--muted);
-    font-size: 14px;
-    padding-top: 3px;
-}
-
-.institution {
-    color: var(--accent);
-    font-size: 15px;
-}
-
-.detail {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.timeline-item ul {
-    padding-left: 18px;
-    margin: 10px 0;
-}
-
-.timeline-item li {
-    margin-bottom: 7px;
-}
-
-/* Projects */
-
-.project-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    background: white;
-    margin-bottom: 22px;
-}
-
-.project-featured {
-    padding: 32px;
-    color: #f0f5ff;
-    background: radial-gradient(
-        ellipse at 85% 20%,
-        #29496a 0%,
-        #14283e 45%,
-        #0c1625 100%
-    );
-}
-
-.project-featured h3 {
-    font-size: 27px;
-    margin-top: 12px;
-}
-
-.project-featured p {
-    color: #c1d0df;
-}
-
-.project-label {
-    text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #a4c4e0;
-}
-
-.project-body {
-    padding: 24px;
-}
-
-.button {
-    display: inline-block;
-    padding: 10px 19px;
-    background: var(--accent);
-    color: white;
-    border-radius: 5px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: opacity 0.2s;
-}
-
-.button:hover {
-    opacity: 0.8;
-    text-decoration: none;
-}
-
-.button-light {
-    background: #edf4fb;
-    color: #172d44;
-}
-
-.button-outline {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--accent);
-}
-
-/* Publications */
-
-.publication {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.publication:first-of-type {
-    padding-top: 0;
-}
-
-.paper-title {
-    font-weight: 550;
-    line-height: 1.6;
-}
-
-.paper-info {
-    color: var(--muted);
-    font-size: 14px;
-    margin: 6px 0;
-}
-
-/* Skills */
-
-.skill-group {
-    margin-bottom: 22px;
-}
-
-.skill-group h3 {
-    font-size: 15px;
-    margin-bottom: 10px;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tag {
-    background: #edf1f4;
-    color: #435665;
-    border-radius: 4px;
-    padding: 4px 11px;
-    font-size: 13px;
-}
-
-footer {
-    border-top: 1px solid var(--border);
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    padding: 25px;
-}
-
-/* Mobile layout */
-
-@media (max-width: 760px) {
-    main {
-        grid-template-columns: 1fr;
-        gap: 35px;
-        padding-top: 30px;
-    }
-
-    .profile {
-        position: static;
-        text-align: center;
-    }
-
-    .profile-photo {
-        width: 150px;
-        height: 150px;
-    }
-
-    .social-links {
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 18px;
-    }
-
-    nav {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .nav-links {
-        justify-content: center;
-        gap: 14px;
-    }
-
-    h1 {
-        font-size: 29px;
-    }
-
-    .timeline-item {
-        grid-template-columns: 75px 1fr;
-        gap: 12px;
-    }
-
-    .project-featured {
-        padding: 24px;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xueying Zheng, Ph.D. in Astrophysics. Explore my work on the X-ray sky, eROSITA survey maps and stellar X-ray emission.">
+  <title>Xueying Zheng | Astrophysics &amp; Scientific Computing</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <script defer src="main.js"></script>
 </head>
-
 <body>
-
-<header>
-    <nav>
-        <a class="brand" href="#about">Xueying Zheng</a>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#research">Research</a>
-            <a href="#projects">Projects</a>
-            <a href="#publications">Publications</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-        </div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#about">Xueying Zheng</a>
+      <div id="navigation">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+      </div>
+      <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button class="menu" type="button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
     </nav>
-</header>
+  </header>
 
-<main>
-
-<!-- Personal profile -->
-
-<aside class="profile">
-
-    <img class="profile-photo"
-         src="photo.jpg"
-         alt="Xueying Zheng">
-
-    <h2>Xueying Zheng, Ph.D.</h2>
-
-    <p>Astrophysics</p>
-    <p>Scientific Computing</p>
-    <p>Data Science &amp; Technology</p>
-
-    <div class="social-links">
-        <a href="mailto:zhengxy9538@hotmail.com">
-            Email
-        </a>
-
-        <a href="https://github.com/skyline1234"
-           target="_blank" rel="noopener">
-            GitHub ↗
-        </a>
-
-        <a href="https://scholar.google.com/scholar?q=Xueying+Zheng+eROSITA"
-           target="_blank" rel="noopener">
-            Publications ↗
-        </a>
-    </div>
-
-</aside>
-
-<article>
-
-<!-- About -->
-
-<section id="about">
-
-    <h1>About me</h1>
-
-    <div class="subtitle">
-        Astrophysics · Scientific Computing · Data Science
-    </div>
-
-    <p>
-        I received my Ph.D. in Astrophysics from
-        Ludwig Maximilian University of Munich (LMU),
-        conducting my doctoral research at the
-        Max Planck Institute for Extraterrestrial Physics (MPE).
-        My doctoral thesis was awarded
-        <em>summa cum laude</em>.
-    </p>
-
-    <p>
-        My research focuses on understanding the X-ray
-        universe through large-scale astronomical surveys,
-        statistical analysis, physical modelling,
-        and scientific software development.
-    </p>
-
-    <p>
-        I am particularly interested in the intersection
-        of physics, computational methods, imaging algorithms,
-        and data-driven technologies, and in applying
-        scientific approaches to complex technical problems.
-    </p>
-
-    <div class="stats">
-        <div>
-            <div class="stat-number">20</div>
-            <div class="stat-label">Publications</div>
+  <main>
+    <section id="about">
+      <div class="wrap intro">
+        <div class="bio">
+          <h1>Xueying Zheng</h1>
+          <p class="fields">Astrophysics <span>·</span> Scientific Computing <span>·</span> Data Science</p>
+          <p>I study the Milky Way in X-rays. Using data from the eROSITA all-sky survey, I measure how much of the faint X-ray background comes from hot gas and nearby stars.</p>
+          <p>I earned my Ph.D. in Astrophysics <em>summa cum laude</em> at LMU Munich. I conducted my doctoral research at the Max Planck Institute for Extraterrestrial Physics.</p>
+          <div class="contacts">
+            <a href="mailto:zhengxy9538@hotmail.com">Email</a>
+            <a href="https://github.com/skyline1234" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://scholar.google.com/scholar?q=Xueying+Zheng+eROSITA" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="https://www.linkedin.com/in/xueyingzheng/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
         </div>
-        <div>
-            <div class="stat-number">1,400+</div>
-            <div class="stat-label">Citations</div>
+        <div class="portrait">
+          <img src="assets/xueying-zheng.webp" width="800" height="1000" alt="Xueying Zheng">
         </div>
-        <div>
-            <div class="stat-number">8+</div>
-            <div class="stat-label">Years of research</div>
-        </div>
-    </div>
+      </div>
+    </section>
 
-</section>
-
-<!-- Projects -->
-
-<section id="projects">
-
-    <h2>Selected Projects</h2>
-
-    <div class="project-card">
-
-        <div class="project-featured">
-
-            <div class="project-label">
-                Featured interactive project
-            </div>
-
-            <h3>The X-ray Sky</h3>
-
-            <p>
-                Explore the X-ray universe through an
-                interactive visualisation of astronomical
-                survey data from eROSITA and Gaia.
-            </p>
-
-            <p>
-                An interface connecting scientific data,
-                astronomical imaging and interactive
-                web technologies.
-            </p>
-
-            <a class="button button-light"
-               href="https://skyline1234.github.io/xray-sky/"
-               target="_blank" rel="noopener">
-                Explore the X-ray Sky ↗
+    <div class="wrap content">
+      <section id="projects">
+        <h2>Selected Projects</h2>
+        <div class="projects">
+          <article>
+            <a class="preview cloudsea" href="cloudsea/" aria-label="Open CloudSea forecast">
+              <img src="cloudsea/range.svg" alt="Alpine ridges above a blanket of clouds">
             </a>
-
-        </div>
-
-        <div class="project-body">
-
-            <div class="tags">
-                <span class="tag">JavaScript</span>
-                <span class="tag">Three.js</span>
-                <span class="tag">GLSL</span>
-                <span class="tag">Scientific Visualisation</span>
+            <h3>CloudSea</h3>
+            <p>Will the peaks around Wank rise above a sea of clouds? I use weather forecasts and mountain observations to predict whether a continuous cloud layer will cover the valley for at least an hour.</p>
+            <div class="links"><a href="cloudsea/">View the Wank forecast →</a></div>
+          </article>
+          <article>
+            <a class="preview" href="assets/xray-sky.webp" data-caption="A colour composite of the eROSITA X-ray sky. Bright point sources stand out against the diffuse emission.">
+              <img src="assets/xray-sky.webp" alt="Colour composite of the X-ray sky from eROSITA">
+              <svg><use href="#expand"/></svg>
+            </a>
+            <h3>The X-ray Sky</h3>
+            <p>Explore the sky in an interactive viewer that brings together X-ray observations from eROSITA and stellar data from Gaia.</p>
+            <div class="links">
+              <a href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener">Explore the sky ↗</a>
+              <a href="https://github.com/skyline1234/xray-sky" target="_blank" rel="noopener">Source code ↗</a>
             </div>
-
-            <p>
-                <a href="https://github.com/skyline1234/xray-sky"
-                   target="_blank" rel="noopener">
-                    View source code on GitHub ↗
-                </a>
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="project-card">
-        <div class="project-body">
-
-            <h3>eROSITA All-Sky X-ray Maps</h3>
-
-            <p>
-                Development and analysis of broadband and
-                narrowband X-ray maps from the eROSITA
-                all-sky survey, enabling studies of the
-                diffuse Galactic X-ray background.
-            </p>
-
-            <div class="tags">
-                <span class="tag">Image Processing</span>
-                <span class="tag">Python</span>
-                <span class="tag">Survey Data</span>
+          </article>
+          <article>
+            <a class="preview" href="assets/erosita.webp" data-caption="An eROSITA survey map in Galactic coordinates. The grid helps locate extended structures and individual X-ray sources.">
+              <img src="assets/erosita.webp" alt="X-ray survey map overlaid with a Galactic coordinate grid">
+              <svg><use href="#expand"/></svg>
+            </a>
+            <h3>eROSITA X-ray Maps</h3>
+            <p>I developed a method that adjusts the smoothing scale across the sky to reveal faint, extended gas while preserving compact sources.</p>
+            <div class="links">
+              <a href="assets/oxygen.webp" data-caption="O VIII emission in the first eROSITA all-sky survey. This narrow energy band traces hot gas in the Milky Way.">View oxygen map <svg><use href="#expand"/></svg></a>
+              <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...689A.328Z/abstract" target="_blank" rel="noopener">Paper ↗</a>
             </div>
-
-        </div>
-    </div>
-
-    <div class="project-card">
-        <div class="project-body">
-
+          </article>
+          <article>
+            <a class="preview plot" href="assets/stellar-emission.webp" data-caption="X-ray surface brightness increases with stellar mass surface density. The red line shows the trend across the sample.">
+              <img src="assets/stellar-emission.webp" alt="X-ray surface brightness plotted against stellar mass surface density">
+              <svg><use href="#expand"/></svg>
+            </a>
             <h3>Stellar X-ray Emission</h3>
-
-            <p>
-                Statistical and spectral analysis of
-                volume-complete samples of nearby stars
-                to quantify their contribution to the
-                diffuse soft X-ray background.
-            </p>
-
-            <div class="tags">
-                <span class="tag">Statistical Modelling</span>
-                <span class="tag">Spectral Analysis</span>
-                <span class="tag">Data Stacking</span>
+            <p>How much of the soft X-ray background comes from unresolved stars? I combined spectra of stars within 10 parsecs of the Sun to estimate their contribution.</p>
+            <div class="links">
+              <a href="assets/stellar-emission.webp">View full plot <svg><use href="#expand"/></svg></a>
             </div>
-
+          </article>
         </div>
-    </div>
-
-</section>
-
-<!-- Research experience -->
-
-<section id="research">
-
-    <h2>Research &amp; Experience</h2>
-
-    <div class="timeline-item">
-
-        <div class="date">2020–2026</div>
-
-        <div>
+      </section>
+      <section id="research">
+        <h2>Research Experience</h2>
+        <div class="timeline-item">
+          <div class="date">2020–2026</div>
+          <div>
             <h3>Doctoral Researcher</h3>
-
-            <div class="institution">
-                Max Planck Institute for
-                Extraterrestrial Physics
-            </div>
-
+            <div class="institution">Max Planck Institute for Extraterrestrial Physics</div>
             <div class="detail">Garching, Germany</div>
-
-            <ul>
-                <li>
-                    Developed Python/Linux workflows for
-                    processing and analysing terabyte-scale
-                    scientific datasets.
-                </li>
-                <li>
-                    Integrated heterogeneous astronomical
-                    catalogues and instrument data.
-                </li>
-                <li>
-                    Automated data reduction, filtering,
-                    visualisation and quality-control pipelines.
-                </li>
-                <li>
-                    Investigated the diffuse soft X-ray
-                    background, Galactic hot gas and
-                    unresolved stellar emission.
-                </li>
-                <li>
-                    Contributed to the international
-                    eROSITA collaboration.
-                </li>
-            </ul>
+            <p>As part of the eROSITA collaboration, I studied the diffuse soft X-ray background, hot gas in the Milky Way and emission from unresolved stars. I built Python and C/C++ pipelines to calibrate, filter and visualise terabytes of survey data. I compared maps from different instruments and observing periods to check for systematic errors.</p>
+          </div>
         </div>
-
-    </div>
-
-    <div class="timeline-item">
-
-        <div class="date">2017–2020</div>
-
-        <div>
+        <div class="timeline-item">
+          <div class="date">2017–2020</div>
+          <div>
             <h3>Graduate Researcher</h3>
-
-            <div class="institution">
-                National Astronomical Observatories,
-                Chinese Academy of Sciences
-            </div>
-
+            <div class="institution">National Astronomical Observatories, Chinese Academy of Sciences</div>
             <div class="detail">Beijing, China</div>
-
-            <ul>
-                <li>
-                    Investigated variability in archival
-                    astronomical observations.
-                </li>
-                <li>
-                    Applied time-series analysis,
-                    cross-correlation and time-delay methods.
-                </li>
-                <li>
-                    Contributed to a successful observing
-                    proposal for a space-based instrument.
-                </li>
-            </ul>
+            <p>I studied variability in archival X-ray observations of compact objects. I used cross-correlation to measure time delays between signals and contributed to a successful proposal for space-based observations.</p>
+          </div>
         </div>
+      </section>
 
-    </div>
-
-</section>
-
-<!-- Publications -->
-
-<section id="publications">
-
-    <h2>Selected Publications</h2>
-
-    <p class="detail">
-        Four first-author publications and sixteen
-        co-authored publications, as reported in my 2026 CV.
-    </p>
-
-    <div class="publication">
-
-        <div class="paper-title">
-            eROSITA narrowband maps at the energies
-            of soft X-ray emission lines
+      <section id="publications">
+        <h2>Selected Publications</h2>
+        <p>23 peer-reviewed publications, including 4 as first author · 1,400+ citations</p>
+        <div class="publication">
+          <div>
+            <h3>The Average X-ray Spectrum of the Volume-Complete M and F, G, K type Stars Sample within 10 pc of the Sun</h3>
+            <div class="detail"><strong>Zheng, X.</strong> et al. (2026) · Astronomy &amp; Astrophysics</div>
+          </div>
+          <a href="https://scholar.google.com/scholar?q=Zheng+average+X-ray+spectrum+volume+complete+stars+10+pc" target="_blank" rel="noopener">Scholar ↗</a>
         </div>
-
-        <div class="paper-info">
-            <strong>Zheng, X.</strong> et al. (2024)
-            · Astronomy &amp; Astrophysics, 689, A328
+        <div class="publication">
+          <div>
+            <h3>eROSITA narrowband maps at the energies of soft X-ray emission lines</h3>
+            <div class="detail"><strong>Zheng, X.</strong> et al. (2024) · Astronomy &amp; Astrophysics, 689, A328</div>
+          </div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...689A.328Z/abstract" target="_blank" rel="noopener">ADS ↗</a>
         </div>
-
-        <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...689A.328Z/abstract"
-           target="_blank" rel="noopener">
-            ADS ↗
-        </a>
-
-    </div>
-
-    <div class="publication">
-
-        <div class="paper-title">
-            Broadband maps of eROSITA and their
-            comparison with the ROSAT survey
+        <div class="publication">
+          <div>
+            <h3>Broadband maps of eROSITA and their comparison with the ROSAT survey</h3>
+            <div class="detail"><strong>Zheng, X.</strong> et al. (2024) · Astronomy &amp; Astrophysics, 681, A26</div>
+          </div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...681A..26Z/abstract" target="_blank" rel="noopener">ADS ↗</a>
         </div>
-
-        <div class="paper-info">
-            <strong>Zheng, X.</strong> et al. (2024)
-            · Astronomy &amp; Astrophysics, 681, A26
+        <div class="publication">
+          <div>
+            <h3>The spatial distribution of circumstellar material of the wind-fed system GX 301-2</h3>
+            <div class="detail"><strong>Zheng, X.</strong>, Liu, J., Gou, L. (2020) · MNRAS, 491, 4802</div>
+          </div>
+          <a href="https://ui.adsabs.harvard.edu/abs/2020MNRAS.491.4802Z/abstract" target="_blank" rel="noopener">ADS ↗</a>
         </div>
+      </section>
 
-        <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...681A..26Z/abstract"
-           target="_blank" rel="noopener">
-            ADS ↗
-        </a>
-
-    </div>
-
-    <div class="publication">
-
-        <div class="paper-title">
-            The spatial distribution of circumstellar
-            material of the wind-fed system GX 301-2
-        </div>
-
-        <div class="paper-info">
-            <strong>Zheng, X.</strong>, Liu, J., Gou, L. (2020)
-            · MNRAS, 491, 4802
-        </div>
-
-        <a href="https://ui.adsabs.harvard.edu/abs/2020MNRAS.491.4802Z/abstract"
-           target="_blank" rel="noopener">
-            ADS ↗
-        </a>
-
-    </div>
-
-</section>
-
-<!-- Education -->
-
-<section id="education">
-
-    <h2>Education</h2>
-
-    <div class="timeline-item">
-        <div class="date">2026</div>
-        <div>
+      <section id="education">
+        <h2>Education</h2>
+        <div class="timeline-item">
+          <div class="date">2026</div>
+          <div>
             <h3>Ph.D. in Astrophysics</h3>
-            <div class="institution">
-                Ludwig Maximilian University of Munich
-            </div>
-            <div class="detail">
-                Max Planck Institute for Extraterrestrial Physics
-            </div>
-            <div class="detail">
-                Grade: <em>Summa cum laude</em>
-            </div>
+            <div class="institution">Ludwig Maximilian University of Munich</div>
+            <div class="detail">Max Planck Institute for Extraterrestrial Physics</div>
+            <div class="detail"><em>Summa cum laude</em></div>
+          </div>
         </div>
-    </div>
-
-    <div class="timeline-item">
-        <div class="date">2020</div>
-        <div>
+        <div class="timeline-item">
+          <div class="date">2020</div>
+          <div>
             <h3>M.Sc. in Astrophysics</h3>
-            <div class="institution">
-                University of Chinese Academy of Sciences
-            </div>
-            <div class="detail">
-                National Astronomical Observatories
-            </div>
+            <div class="institution">University of Chinese Academy of Sciences</div>
+            <div class="detail">National Astronomical Observatories</div>
+          </div>
         </div>
-    </div>
-
-    <div class="timeline-item">
-        <div class="date">2017</div>
-        <div>
+        <div class="timeline-item">
+          <div class="date">2017</div>
+          <div>
             <h3>B.Sc. in Astronomy</h3>
-            <div class="institution">
-                Nanjing University
-            </div>
+            <div class="institution">Nanjing University</div>
+          </div>
         </div>
-    </div>
+      </section>
 
-</section>
-
-<!-- Technical skills -->
-
-<section id="skills">
-
-    <h2>Technical Skills</h2>
-
-    <div class="skill-group">
-        <h3>Programming</h3>
-        <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">C</span>
-            <span class="tag">Shell</span>
-            <span class="tag">IDL</span>
-            <span class="tag">SQL</span>
-            <span class="tag">LaTeX</span>
+      <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <p>Python, C/C++, Shell, IDL, SQL, MATLAB, LaTeX, JavaScript, Three.js, GLSL</p>
         </div>
-    </div>
-
-    <div class="skill-group">
-        <h3>Data Analysis &amp; Modelling</h3>
-        <div class="tags">
-            <span class="tag">Large-scale Data Processing</span>
-            <span class="tag">Statistics</span>
-            <span class="tag">Image Processing</span>
-            <span class="tag">Signal Processing</span>
-            <span class="tag">Physical Modelling</span>
-            <span class="tag">Data Visualisation</span>
+        <div class="skill-group">
+          <h3>Data Analysis &amp; Modelling</h3>
+          <p>Large-scale Data Processing, Statistics, Image Processing, Signal Processing, Physical Modelling, Data Visualisation</p>
         </div>
-    </div>
-
-    <div class="skill-group">
-        <h3>Scientific Software &amp; Workflows</h3>
-        <div class="tags">
-            <span class="tag">Linux / Unix</span>
-            <span class="tag">Git</span>
-            <span class="tag">eSASS</span>
-            <span class="tag">CIAO</span>
-            <span class="tag">HEASoft</span>
-            <span class="tag">XSPEC</span>
-            <span class="tag">FITS</span>
+        <div class="skill-group">
+          <h3>Scientific Software &amp; Workflows</h3>
+          <p>Linux / Unix, Git, CMake, Docker, eSASS, CIAO, HEASoft, XSPEC, FITS</p>
         </div>
-    </div>
-
-    <div class="skill-group">
-        <h3>Languages</h3>
-        <div class="tags">
-            <span class="tag">Chinese — Native</span>
-            <span class="tag">English — Fluent</span>
-            <span class="tag">German — B1</span>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <p>Chinese — Native, English — Fluent, German — B1</p>
         </div>
-    </div>
+      </section>
 
-</section>
-
-<!-- Awards -->
-
-<section id="awards">
-
-    <h2>Honours &amp; Awards</h2>
-
-    <div class="timeline-item">
-        <div class="date">2026</div>
-        <div>
+      <section id="awards">
+        <h2>Honours &amp; Awards</h2>
+        <div class="timeline-item">
+          <div class="date">2026</div>
+          <div>
             <h3>Summa cum laude</h3>
-            <div class="detail">
-                Doctoral degree, LMU Munich
-            </div>
+            <div class="detail">Doctoral degree, LMU Munich</div>
+          </div>
         </div>
-    </div>
-
-    <div class="timeline-item">
-        <div class="date">2019</div>
-        <div>
+        <div class="timeline-item">
+          <div class="date">2019</div>
+          <div>
             <h3>Merit Student Award</h3>
-            <div class="detail">
-                University of Chinese Academy of Sciences
-            </div>
+            <div class="detail">University of Chinese Academy of Sciences</div>
+          </div>
         </div>
-    </div>
-
-    <div class="timeline-item">
-        <div class="date">2017</div>
-        <div>
+        <div class="timeline-item">
+          <div class="date">2017</div>
+          <div>
             <h3>First Prize — 3D Printing Project</h3>
             <div class="detail">Nanjing University</div>
+          </div>
         </div>
-    </div>
-
-    <div class="timeline-item">
-        <div class="date">2014–2016</div>
-        <div>
+        <div class="timeline-item">
+          <div class="date">2014–2016</div>
+          <div>
             <h3>Merit Student Awards</h3>
             <div class="detail">Nanjing University</div>
+          </div>
         </div>
+      </section>
     </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Xueying Zheng</span>
+      <a href="#about">Back to top ↑</a>
+    </div>
+  </footer>
 
-</section>
-
-</article>
-</main>
-
-<footer>
-    © <span id="year"></span> Xueying Zheng.
-    Hosted on GitHub Pages.
-</footer>
-
-<script>
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-</script>
-
+  <dialog aria-labelledby="caption">
+    <button class="dismiss" aria-label="Close figure" type="button" autofocus><svg><use href="#close"/></svg></button>
+    <img alt="">
+    <div class="viewer">
+      <button type="button" aria-label="Previous figure">←</button>
+      <p id="caption" aria-live="polite"></p>
+      <button type="button" aria-label="Next figure">→</button>
+    </div>
+  </dialog>
 </body>
 </html>

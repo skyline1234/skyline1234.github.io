@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b5d1db"/><stop offset=".54" stop-color="#fbebd9"/><stop offset="1" stop-color="#e6edef"/></linearGradient>
+  <linearGradient id="air"><stop stop-color="#f0f6f7"/><stop offset=".29" stop-color="#f0f6f7" stop-opacity=".97"/><stop offset=".65" stop-color="#f0f6f7" stop-opacity="0"/></linearGradient>
+  <linearGradient id="face" x2=".2" y2="1"><stop stop-color="#3d6271"/><stop offset="1" stop-color="#a8c3c4"/></linearGradient>
+  <filter id="fog" x="-30%" y="-100%" width="160%" height="300%">
+   <feTurbulence baseFrequency=".009 .042" numOctaves="4" seed="3" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="52" xChannelSelector="R" yChannelSelector="G"/>
+   <feGaussianBlur stdDeviation="3"/>
+  </filter>
+  <filter id="ridge" x="-10%" y="-20%" width="120%" height="140%">
+    <feTurbulence baseFrequency=".052 .085" numOctaves="4" seed="12" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="15" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1000v380H0z"/>
+ <circle fill="#fff9e9" cx="674" cy="112" r="44"/>
+ <g filter="url(#ridge)">
+  <path fill="#9fb4bb" d="M280 233 450 140 514 177 591 121 604 134 626 124 686 169 738 113 769 138 834 154 926 112 1020 131V380H280Z"/>
+  <path fill="url(#face)" d="M300 268 500 190 527 201 571 168 625 202 708 163 749 128 772 117 787 95 804 102 821 73 843 106 865 132 879 120 922 161 961 136 1010 94V382H300Z"/>
+  <path fill="#f3f4eb" d="M681 191 749 128 772 117 787 95 804 102 821 73 843 106 856 123 827 104 819 95 815 115 801 118 776 158 789 120 760 145 771 126ZM865 132l14-12 12 13-14-4-23 27Z"/>
+  <path fill="#bed1d1" d="m821 78-14 40-57 71 26-51 9-27 4 9 14-13ZM853 165l29-37-4 19 23 32-19-13-21 20Z"/>
+  <path fill="#365b69" d="M733 229 823 177 844 179 920 144 931 150 982 101 1010 109V384H710Z"/>
+ </g>
+ <path filter="url(#fog)" fill="#eff5f4" d="M250 213Q338 155 490 196T757 200T1020 194V380H250Z"/>
+ <path filter="url(#fog)" fill="#c6d9df" d="M261 250Q357 171 576 221T823 227T1040 224V380H261Z"/>
+ <path filter="url(#ridge)" fill="#517983" d="M300 225 399 170 480 190 515 217 570 213 633 242 692 261H278Z"/>
+ <path filter="url(#fog)" fill="#f6f8f6" d="M215 263Q369 248 543 231T760 251T1042 250V400H215Z"/>
+ <path filter="url(#fog)" fill="#d3e2e5" d="M249 317Q361 258 504 282T752 274T1036 300V408H245Z"/>
+ <path filter="url(#ridge)" fill="#295363" d="M548 382 625 343 670 332 749 305 786 310 820 294 856 268 892 261 931 237 958 233 1012 201V400H550Z"/>
+ <path filter="url(#ridge)" fill="#183c48" d="M739 390 807 354 869 333 918 295 947 288 1015 244V400H739Z"/>
+ <path fill="url(#air)" d="M0 0h1000v380H0z"/>
+</svg>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudSea · Wank 云海预报</title>
+  <meta name="description" content="Wank 云海预报与山谷逐小时天气。Sea of clouds forecast for Wank in the Bavarian Alps.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="forecast.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header>
+    <a href="./" class="brand"><svg viewBox="0 0 42 32" width="38" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 21 15 5l8 10 5-7 12 13M7 25q7-4 14-1t14-1M13 29q4-2 9-1t7 0"/></svg>CloudSea</a>
+    <a href="../" id="back">个人主页</a>
+    <button id="lang">English</button>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="location" id="place"></p>
+      <h1 id="title"></h1>
+      <p id="date"></p>
+      <p id="archive" hidden></p>
+      <div class="result"><strong id="level"></strong><span id="score"></span></div>
+      <p id="target"></p>
+    </section>
+    <p id="stamp"></p>
+    <noscript>请启用 JavaScript 查看预报。Please enable JavaScript to view the forecast.</noscript>
+    <section>
+      <div class="heading"><h2 id="hourly"></h2><div id="metrics"></div></div>
+      <output id="reading" for="slider"></output>
+      <div class="chart">
+        <svg id="chart" aria-hidden="true"></svg>
+        <input type="range" min="0" value="0" step="1" id="slider">
+      </div>
+    </section>
+    <section>
+      <h2 id="summary"></h2>
+      <table><thead></thead><tbody></tbody></table>
+      <p id="note"></p>
+    </section>
+    <details>
+      <summary id="how"></summary>
+      <p id="description"></p>
+    </details>
+  </main>
+  <footer><a href="../">Xueying Zheng</a><span>GFS · <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://www.foto-webcam.eu/">Foto-Webcam</a></span></footer>
+</body>
+</html>
