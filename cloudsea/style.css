@@ -10,18 +10,29 @@ a:hover,button:hover { color:var(--accent); text-decoration:underline; text-unde
 .brand svg { color:var(--accent) }
 button { cursor:pointer; padding:0; border:none; font:inherit; background:none }
 #lang { border-left:1px solid var(--line); padding-left:22px }
-.hero { background:#f0f6f7 url(range.svg) center/cover; padding:40px 5%; border-radius:9px; min-height:340px }
-.location { color:#345767; font-weight:500; font-size:15px }
+.hero {
+  color:white;
+  background:#132c43;
+  background-image:linear-gradient(90deg, #081d32ed, #0d233bc4 36%, transparent 76%),url(wank-20191228.jpg);
+  background-size:cover;
+  background-position:center 30%;
+  padding:40px 5%;
+  border-radius:9px;
+  min-height:340px;
+}
+.meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline }
+.credit { font-size:12px; color:var(--muted); margin-top:7px }
+.location { color:#e2f1ff; font-weight:500; font-size:15px }
 h1 { font-size:clamp(34px,4vw,47px); letter-spacing:-.035em; line-height:1.22; margin:9px 0 }
-#date { color:#344e59; font-size:17px }
+#date { color:#eef6ff; font-size:17px }
 .result { margin:35px 0 6px; gap:18px }
-#level { font-size:25px; color:var(--accent) }
+#level { font-size:25px; color:#b6f6eb }
 #score { font-size:15px; border-left:1px solid #b3cacc; padding-left:18px; font-variant-numeric:tabular-nums }
-#target { max-width:45%; font-size:15px; color:#38525e }
-#archive { margin-top:10px; color:#90461b; font-weight:600 }
+#target { max-width:45%; font-size:15px; color:#edf6fc }
+#archive { margin-top:10px; color:#ffdf9a; font-weight:600 }
 #archive:not([hidden]) + .result { margin-top:12px }
 #stamp,#note,footer,details p { color:var(--muted); font-size:14px; margin-top:12px }
-section+section, #stamp+noscript+section,details { margin-top:34px }
+section+section, .meta+noscript+section,details { margin-top:34px }
 .heading,footer { justify-content:space-between }
 h2 { font-size:22px; letter-spacing:-.02em; font-weight:600 }
 #metrics { gap:22px; color:var(--muted); font-size:15px }
@@ -40,7 +51,6 @@ td small { color:var(--muted); padding-left:14px }
 summary { cursor:pointer; font-weight:550 }
 footer { margin:34px 0; border-top:1px solid var(--line); padding-top:22px }
 @media(max-width:850px) {
-  .hero { background-position:35% center; background-image:linear-gradient(90deg,#f0f6f7 5%,#f0f6f7db 40%,transparent 78%),url(range.svg) }
   #target { max-width:60% }
 }
 @media(max-width:660px) {
@@ -49,7 +59,11 @@ footer { margin:34px 0; border-top:1px solid var(--line); padding-top:22px }
   .brand { font-size:19px; gap:6px }
   .brand svg { width:30px }
   #lang { padding-left:12px }
-  .hero { padding:24px 6% 144px; background-image: linear-gradient(#f0f6f7 0%, #f0f6f7 58%,transparent 80%),url(range.svg); background-size:100% 100%,auto 55%; background-repeat:no-repeat; background-position:center,right bottom }
+  .hero {
+    padding:180px 6% 25px;
+    background-image:linear-gradient(transparent 30%, #081d32d9 47%, #081d32f5),url(wank-20191228.jpg);
+    background-position:35% top;
+  }
   #target { max-width:100%; font-size:14px }
   #date,.location { font-size:14px }
   h1 { font-size:29px }
