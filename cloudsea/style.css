@@ -85,8 +85,11 @@ footer { margin:34px 0; border-top:1px solid var(--line); padding-top:22px }
 }
 #days button, #legend i { background:var(--tile); border-radius:3px; aspect-ratio:1; display:block }
 #days button { width:100%; min-width:0 }
-[data-kind="hit"], [data-kind="miss"] { --tile:#ffcf42 }
-[data-kind="clear"], [data-kind="falseAlarm"] { --tile:#cbd1d5 }
+[data-kind="hit"] { --tile:#ffbf00 }
+[data-kind="clear"] { --tile:#56636d }
+[data-kind="clear"]::after { filter:brightness(0) invert(1) }
+[data-kind="miss"] { --tile:#fff2ba; box-shadow:inset 0 0 0 1px #edcf69 }
+[data-kind="falseAlarm"] { --tile:#e5e9ec }
 [data-kind="pending"] { --tile:white; box-shadow:inset 0 0 0 1px #98abb3 }
 [data-kind="empty"] { --tile:white; outline:1px dashed #c1cdd2; outline-offset:-1px }
 [data-kind] { position:relative }
@@ -97,10 +100,10 @@ footer { margin:34px 0; border-top:1px solid var(--line); padding-top:22px }
   background:var(--mark) center/contain no-repeat;
 }
 [data-kind="hit"], [data-kind="clear"] {
-  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8l4 4 8-9' fill='none' stroke='%23273740' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8l4 4 8-9' fill='none' stroke='%23273740' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 [data-kind="miss"], [data-kind="falseAlarm"] {
-  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23273740' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23273740' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 #days button:is(:hover,:focus-visible,[aria-pressed=true]) { outline:2px solid #173b46; outline-offset:1px }
 #legend { display:flex; gap:8px 20px; flex-wrap:wrap; margin-block:12px 17px; font-size:13px }
