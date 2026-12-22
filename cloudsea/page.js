@@ -26,6 +26,7 @@ function render() {
   document.title = 'CloudSea · '+el('title').textContent
   el('date').textContent = format(day,{dateStyle:'full'})
   statusText()
+  renderCalendar()
   el('level').textContent = t(['不推荐','普通推荐','强烈推荐'],['Unfavourable','Moderate','Favourable'])[level]
   el('score').textContent = t('模型评分 ','Model score ')+score.toFixed(3)
   el('target').textContent = t('预测山谷上方是否会出现持续至少 1 小时的完整云海。','Will a continuous blanket of clouds fill the valley below the peaks for at least one hour?')
