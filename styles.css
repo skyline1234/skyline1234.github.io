@@ -163,7 +163,7 @@ h3 a { color: inherit }
 /* Dark theme: daylight photos. Light theme: night photos. Swap .day and .night here to reverse it. */
 :root[data-theme="dark"] .feature .night,
 :root:not([data-theme="dark"]) .feature .day { display: none }
-/* Pointing at the photo clears the clouds: the same view one day later. */
+/* Pointing at the photo clears the clouds: the same view on a clear morning. */
 .feature .clear { opacity: 0; transition: opacity .6s ease }
 .feature .preview:focus-visible .clear { opacity: 1 }
 @media (hover: hover) {
