@@ -6,14 +6,14 @@
   <meta name="description" content="Xueying Zheng, Ph.D. in Astrophysics. Explore my work on the X-ray sky, eROSITA survey maps and stellar X-ray emission.">
   <title>Xueying Zheng | Astrophysics &amp; Scientific Computing</title>
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script>
     try {
       if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
   <script defer src="cloudsea/forecast.js"></script>
-  <script defer src="main.js?v=3"></script>
+  <script defer src="main.js?v=4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -82,16 +82,31 @@
             <div class="links"><a href="cloudsea/">View the Wank forecast →</a></div>
             <p class="credit">Photos: <a href="https://www.foto-webcam.eu/webcam/wank/" target="_blank" rel="noopener">Foto-Webcam.eu</a></p>
           </article>
-          <article>
-            <a class="preview closeup" href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener" aria-label="Open the X-ray Sky viewer">
-              <img src="assets/xray-sky.webp" alt="Colour composite of the X-ray sky from eROSITA">
-            </a>
+          <article class="feature compare">
+            <div class="stage">
+              <div class="disc">
+                <img src="assets/sky/gaia.webp" width="900" height="900" loading="lazy" alt="Half of the sky in visible light from Gaia, with the band of the Milky Way across the middle">
+                <img class="xray" src="assets/sky/rgb.webp" width="900" height="900" loading="lazy" alt="The same half of the sky in X-rays from eROSITA, showing glowing hot gas">
+              </div>
+              <span class="side">Visible light</span>
+              <span class="side">X-rays</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Divider between visible light and X-rays">
+            </div>
             <h3><a href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener">The X-ray Sky</a></h3>
             <p>Explore the sky in an interactive viewer that brings together X-ray observations from eROSITA and stellar data from Gaia.</p>
+            <div class="bands" role="group" aria-labelledby="bands-title">
+              <p id="bands-title">X-ray energy in keV</p>
+              <button type="button" data-map="assets/sky/rgb.webp" aria-pressed="true">Composite</button>
+              <button type="button" data-map="assets/sky/0.2-0.25.webp" aria-pressed="false">0.2–0.25</button>
+              <button type="button" data-map="assets/sky/0.2-2.3.webp" aria-pressed="false">0.2–2.3</button>
+              <button type="button" data-map="assets/sky/0.5-0.6.webp" aria-pressed="false">0.5–0.6</button>
+              <button type="button" data-map="assets/sky/0.6-0.7.webp" aria-pressed="false">0.6–0.7</button>
+            </div>
             <div class="links">
               <a href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener">Explore the sky ↗</a>
               <a href="https://github.com/skyline1234/xray-sky" target="_blank" rel="noopener">Source code ↗</a>
             </div>
+            <p class="credit">X-rays: MPE/eROSITA_DE. Visible light: ESA/Gaia/DPAC, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA 3.0 IGO</a>, adapted.</p>
           </article>
           <article>
             <a class="preview" href="assets/erosita.webp" data-caption="An eROSITA survey map in Galactic coordinates. The grid helps locate extended structures and individual X-ray sources.">
@@ -170,9 +185,9 @@
         <div class="publication">
           <div>
             <h3>Broadband maps of eROSITA and their comparison with the ROSAT survey</h3>
-            <div class="detail"><strong>Zheng, X.</strong> et al. (2024) · Astronomy &amp; Astrophysics, 681, A26</div>
+            <div class="detail"><strong>Zheng, X.</strong> et al. (2024) · Astronomy &amp; Astrophysics, 681, A77</div>
           </div>
-          <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...681A..26Z/abstract" target="_blank" rel="noopener">ADS ↗</a>
+          <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...681A..77Z/abstract" target="_blank" rel="noopener">ADS ↗</a>
         </div>
         <div class="publication">
           <div>

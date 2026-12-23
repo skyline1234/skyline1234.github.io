@@ -108,6 +108,65 @@ function showOutlook() {
 showOutlook()
 document.addEventListener('visibilitychange', showOutlook)
 
+// Visible light and X-rays: drag anywhere on the picture, or use the arrow keys.
+const compare = document.querySelector('.compare')
+const stage = compare.querySelector('.stage')
+const disc = compare.querySelector('.disc')
+const divider = compare.querySelector('input')
+const xray = compare.querySelector('.xray')
+let dividerTouched = false
+
+function moveDivider(value) {
+  divider.value = value
+  compare.style.setProperty('--cut', value + '%')
+}
+function followPointer(event) {
+  const box = disc.getBoundingClientRect()
+  moveDivider(Math.min(100, Math.max(0, (event.clientX - box.left) / box.width * 100)))
+}
+divider.addEventListener('input', () => {
+  dividerTouched = true
+  moveDivider(divider.value)
+})
+stage.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return
+  dividerTouched = true
+  stage.setPointerCapture(event.pointerId)
+  followPointer(event)
+})
+stage.addEventListener('pointermove', event => {
+  if (stage.hasPointerCapture(event.pointerId)) followPointer(event)
+})
+
+const bands = [...compare.querySelectorAll('.bands button')]
+bands.forEach(button => button.addEventListener('click', async () => {
+  bands.forEach(other => other.setAttribute('aria-pressed', other === button))
+  const next = new Image()
+  next.src = button.dataset.map
+  try { await next.decode() } catch { return }
+  // A slower download must not replace a later choice.
+  if (button.getAttribute('aria-pressed') === 'true') xray.src = next.src
+}))
+
+// Sweep once when the picture first appears, to show that the divider moves.
+function sweepDivider() {
+  const start = performance.now()
+  function step(now) {
+    if (dividerTouched) return
+    const done = Math.min(1, Math.max(0, (now - start) / 1600))
+    moveDivider(92 - 42 * (1 - (1 - done) ** 3))
+    if (done < 1) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
+}
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    observer.disconnect()
+    sweepDivider()
+  }, { threshold: .5 }).observe(stage)
+}
+
 // Scroll effects: a reading line, a slowly turning sky, sections that rise into view.
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
 const sky = document.querySelector('.sky')
