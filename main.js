@@ -75,3 +75,83 @@ dialog.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showFigure(index - 1)
   if (event.key === 'ArrowRight') showFigure(index + 1)
 })
+
+// Scroll effects: a reading line, a slowly turning sky, sections that rise into view.
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+const sky = document.querySelector('.sky')
+const about = document.querySelector('#about')
+const cloudPhoto = document.querySelector('.feature .preview')
+const progress = document.querySelector('.progress')
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
+let waiting = false
+
+function followScroll() {
+  waiting = false
+  const range = root.scrollHeight - innerHeight
+  progress.style.setProperty('--read', range > 0 ? clamp(scrollY / range, 0, 1) : 0)
+  if (calm.matches) return
+  sky.style.setProperty('--leave', clamp(scrollY / about.offsetHeight, 0, 1))
+  const box = cloudPhoto.getBoundingClientRect()
+  const middle = box.top + box.height / 2 - innerHeight / 2
+  cloudPhoto.style.setProperty('--drift', clamp(middle / innerHeight, -1, 1))
+}
+function requestFollow() {
+  if (waiting) return
+  waiting = true
+  requestAnimationFrame(followScroll)
+}
+window.addEventListener('scroll', requestFollow, { passive: true })
+window.addEventListener('resize', requestFollow)
+followScroll()
+
+function countUp(element) {
+  const text = element.textContent
+  const target = Number(text.replace(/\D/g, ''))
+  const suffix = text.endsWith('+') ? '+' : ''
+  // Hold the final width so that the neighbouring figures stay still.
+  element.style.minWidth = element.offsetWidth + 'px'
+  const start = performance.now()
+  function step(now) {
+    const done = clamp((now - start) / 1400, 0, 1)
+    if (done === 1) {
+      element.textContent = text
+      return
+    }
+    element.textContent = Math.round(target * (1 - (1 - done) ** 3)).toLocaleString('en') + suffix
+    requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
+}
+
+const setMotion = () => root.classList.toggle('motion', !calm.matches)
+setMotion()
+calm.addEventListener('change', setMotion)
+
+function reveal(target) {
+  target.classList.add('shown')
+  target.classList.remove('hidden')
+  if (target.matches('.figures')) target.querySelectorAll('strong').forEach(countUp)
+  target.addEventListener('transitionend', function finish(event) {
+    if (event.target !== target || event.propertyName !== 'transform') return
+    target.classList.remove('shown')
+    target.removeEventListener('transitionend', finish)
+  })
+}
+
+if (!calm.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      observer.unobserve(entry.target)
+      reveal(entry.target)
+    }
+  }, { rootMargin: '0px 0px -8% 0px' })
+  const cards = 'article:not(.feature), .timeline-item, .skill-group'
+  document.querySelectorAll('.content h2, .feature > *, .figures, .publication, ' + cards).forEach(item => {
+    if (item.getBoundingClientRect().top < innerHeight) return
+    const siblings = [...item.parentElement.children].filter(child => child.matches(cards))
+    item.style.setProperty('--order', Math.max(0, siblings.indexOf(item)) % 4)
+    item.classList.add('hidden')
+    observer.observe(item)
+  })
+}

@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Xueying Zheng, Ph.D. in Astrophysics. Explore my work on the X-ray sky, eROSITA survey maps and stellar X-ray emission.">
   <title>Xueying Zheng | Astrophysics &amp; Scientific Computing</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=4">
   <script>
     try {
-      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
-  <script defer src="main.js"></script>
+  <script defer src="main.js?v=2"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -37,10 +38,12 @@
         <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </nav>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main>
     <section id="about">
+      <img class="sky" src="assets/xray-sky.webp" width="1440" height="1440" alt="">
       <div class="wrap intro">
         <div class="bio">
           <h1>Xueying Zheng</h1>
@@ -60,11 +63,12 @@
       </div>
     </section>
 
-    <div class="wrap content">
+    <div class="content">
       <section id="projects">
+        <div class="wrap">
         <h2>Selected Projects</h2>
         <div class="projects">
-          <article>
+          <article class="feature">
             <a class="preview cloudsea" href="cloudsea/" aria-label="Open CloudSea forecast">
               <img src="cloudsea/wank-20191228.jpg" alt="View from Wank towards Zugspitze above a sea of clouds, 28 December 2019 · Foto-Webcam.eu">
             </a>
@@ -73,11 +77,10 @@
             <div class="links"><a href="cloudsea/">View the Wank forecast →</a></div>
           </article>
           <article>
-            <a class="preview" href="assets/xray-sky.webp" data-caption="A colour composite of the eROSITA X-ray sky. Bright point sources stand out against the diffuse emission.">
+            <a class="preview closeup" href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener" aria-label="Open the X-ray Sky viewer">
               <img src="assets/xray-sky.webp" alt="Colour composite of the X-ray sky from eROSITA">
-              <svg><use href="#expand"/></svg>
             </a>
-            <h3>The X-ray Sky</h3>
+            <h3><a href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener">The X-ray Sky</a></h3>
             <p>Explore the sky in an interactive viewer that brings together X-ray observations from eROSITA and stellar data from Gaia.</p>
             <div class="links">
               <a href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener">Explore the sky ↗</a>
@@ -108,9 +111,12 @@
             </div>
           </article>
         </div>
+        </div>
       </section>
       <section id="research">
+        <div class="wrap">
         <h2>Research Experience</h2>
+        <div class="entries">
         <div class="timeline-item">
           <div class="date">2020–2026</div>
           <div>
@@ -129,11 +135,18 @@
             <p>I studied variability in archival X-ray observations of compact objects. I used cross-correlation to measure time delays between signals and contributed to a successful proposal for space-based observations.</p>
           </div>
         </div>
+        </div>
+        </div>
       </section>
 
       <section id="publications">
+        <div class="wrap">
         <h2>Selected Publications</h2>
-        <p>23 peer-reviewed publications, including 4 as first author · 1,400+ citations</p>
+        <p class="figures">
+          <span><strong>23</strong> peer-reviewed publications</span>
+          <span><strong>4</strong> as first author</span>
+          <span><strong>1,400+</strong> citations</span>
+        </p>
         <div class="publication">
           <div>
             <h3>The Average X-ray Spectrum of the Volume-Complete M and F, G, K type Stars Sample within 10 pc of the Sun</h3>
@@ -162,10 +175,13 @@
           </div>
           <a href="https://ui.adsabs.harvard.edu/abs/2020MNRAS.491.4802Z/abstract" target="_blank" rel="noopener">ADS ↗</a>
         </div>
+        </div>
       </section>
 
       <section id="education">
+        <div class="wrap">
         <h2>Education</h2>
+        <div class="entries">
         <div class="timeline-item">
           <div class="date">2026</div>
           <div>
@@ -190,10 +206,14 @@
             <div class="institution">Nanjing University</div>
           </div>
         </div>
+        </div>
+        </div>
       </section>
 
       <section id="skills">
+        <div class="wrap">
         <h2>Technical Skills</h2>
+        <div class="skills">
         <div class="skill-group">
           <h3>Programming</h3>
           <p>Python, C/C++, Shell, IDL, SQL, MATLAB, LaTeX, JavaScript, Three.js, GLSL</p>
@@ -210,10 +230,14 @@
           <h3>Languages</h3>
           <p>Chinese — Native, English — Fluent, German — B1</p>
         </div>
+        </div>
+        </div>
       </section>
 
       <section id="awards">
+        <div class="wrap">
         <h2>Honours &amp; Awards</h2>
+        <div class="entries">
         <div class="timeline-item">
           <div class="date">2026</div>
           <div>
@@ -241,6 +265,8 @@
             <h3>Merit Student Awards</h3>
             <div class="detail">Nanjing University</div>
           </div>
+        </div>
+        </div>
         </div>
       </section>
     </div>
