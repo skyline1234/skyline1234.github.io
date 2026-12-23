@@ -6,13 +6,14 @@
   <meta name="description" content="Xueying Zheng, Ph.D. in Astrophysics. Explore my work on the X-ray sky, eROSITA survey maps and stellar X-ray emission.">
   <title>Xueying Zheng | Astrophysics &amp; Scientific Computing</title>
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script>
     try {
       if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
     } catch {}
   </script>
-  <script defer src="main.js?v=2"></script>
+  <script defer src="cloudsea/forecast.js"></script>
+  <script defer src="main.js?v=3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -70,11 +71,16 @@
         <div class="projects">
           <article class="feature">
             <a class="preview cloudsea" href="cloudsea/" aria-label="Open CloudSea forecast">
-              <img src="cloudsea/wank-20191228.jpg" alt="View from Wank towards Zugspitze above a sea of clouds, 28 December 2019 · Foto-Webcam.eu">
+              <img class="day" src="cloudsea/wank-20191228.jpg" loading="lazy" alt="View from Wank towards Zugspitze above a sea of clouds, 28 December 2019 · Foto-Webcam.eu">
+              <img class="day clear" src="cloudsea/wank-20191229.jpg" loading="lazy" alt="">
+              <img class="night" src="cloudsea/wank-night-clouds.jpg" loading="lazy" alt="Night view from Wank towards Zugspitze above a sea of clouds, 1 December 2026 · Foto-Webcam.eu">
+              <img class="night clear" src="cloudsea/wank-night-clear.jpg" loading="lazy" alt="">
             </a>
             <h3>CloudSea</h3>
             <p>Will the peaks around Wank rise above a sea of clouds? I use weather forecasts and mountain observations to predict whether a continuous cloud layer will cover the valley for at least an hour.</p>
+            <dl class="outlook" hidden></dl>
             <div class="links"><a href="cloudsea/">View the Wank forecast →</a></div>
+            <p class="credit">Photos: <a href="https://www.foto-webcam.eu/webcam/wank/" target="_blank" rel="noopener">Foto-Webcam.eu</a></p>
           </article>
           <article>
             <a class="preview closeup" href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener" aria-label="Open the X-ray Sky viewer">

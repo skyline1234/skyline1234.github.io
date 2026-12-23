@@ -76,6 +76,38 @@ dialog.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') showFigure(index + 1)
 })
 
+// CloudSea outlook, from the same file as the CloudSea page. Dates follow Berlin time.
+function showOutlook() {
+  if (typeof forecast === 'undefined') return
+  const levels = forecast.days ?? { [forecast.day]: forecast.level }
+  const now = new Date()
+  const today = now.toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' })
+  const hour = Number(now.toLocaleTimeString('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit' }).slice(0, 2))
+  const next = new Date(today + 'T00:00Z')
+  next.setUTCDate(next.getUTCDate() + 1)
+  const tomorrow = next.toISOString().slice(0, 10)
+  const outlook = document.querySelector('.outlook')
+  outlook.replaceChildren(...[['Today', today], ['Tomorrow', tomorrow]].map(([name, day]) => {
+    const row = document.createElement('div')
+    const label = document.createElement('dt')
+    const result = document.createElement('dd')
+    label.textContent = name + ', ' + new Date(day).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' })
+    if (day in levels) {
+      const strong = levels[day] === 2
+      result.textContent = strong ? 'Strongly recommended' : 'Not recommended'
+      result.classList.toggle('strong', strong)
+    } else {
+      result.textContent = name === 'Tomorrow' && hour < 18 ? 'Available after 18:00' : 'No forecast'
+      result.className = 'none'
+    }
+    row.append(label, result)
+    return row
+  }))
+  outlook.hidden = false
+}
+showOutlook()
+document.addEventListener('visibilitychange', showOutlook)
+
 // Scroll effects: a reading line, a slowly turning sky, sections that rise into view.
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
 const sky = document.querySelector('.sky')

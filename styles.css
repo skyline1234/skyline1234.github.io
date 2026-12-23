@@ -161,11 +161,31 @@ article { display: flex; flex-direction: column; gap: 10px }
 h3 a { color: inherit }
 .preview.closeup img { object-fit: cover; transform: scale(1.9); transform-origin: 12% 46% }
 .preview.closeup:hover img { transform: scale(1.96) }
-.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr auto auto 1fr; gap: 12px 40px }
+.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr auto auto auto 1fr; gap: 12px 40px }
 .feature .preview { grid-row: 1 / -1; aspect-ratio: 16 / 9; margin: 0; cursor: pointer }
 .feature .preview img { object-fit: cover }
+/* Dark theme: daylight photos. Light theme: night photos. Swap .day and .night here to reverse it. */
+:root[data-theme="dark"] .feature .night,
+:root:not([data-theme="dark"]) .feature .day { display: none }
+/* Pointing at the photo clears the clouds: the same view one day later. */
+.feature .clear { opacity: 0; transition: opacity .6s ease }
+.feature .preview:focus-visible .clear { opacity: 1 }
+@media (hover: hover) {
+  .feature .preview:hover .clear { opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature .clear { transition: none }
+}
 .feature h3 { align-self: end; font-size: clamp(28px, 2.8vw, 36px); letter-spacing: -.03em; line-height: 1.1 }
-.feature .links { align-self: start; font-size: 17px }
+.feature .links { font-size: 17px }
+.credit { align-self: start; font-size: 14px; color: var(--muted) }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: .2em }
+.outlook { margin: 8px 0; border-top: 1px solid var(--line) }
+.outlook div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding-block: 10px; border-bottom: 1px solid var(--line) }
+.outlook dt { color: var(--muted) }
+.outlook dd { margin: 0; font-weight: 600; color: var(--ink) }
+.outlook .strong { color: var(--accent) }
+.outlook .none { font-weight: 400; color: var(--muted) }
 .links { gap: 6px 20px; flex-wrap: wrap; font-size: 16px; font-weight: 600 }
 .links a { gap: 6px }
 .links svg { width: 14px; height: 14px }
@@ -206,7 +226,7 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   transform-origin: 0 50%;
 }
 .motion .sky { transform: translateY(calc(var(--leave, 0) * 90px)) rotate(calc(var(--leave, 0) * 40deg)) scale(calc(1 + var(--leave, 0) * .05)) }
-.motion .feature .preview img { height: 124%; top: -12%; transform: translateY(calc(var(--drift, 0) * 9%)); transition: none }
+.motion .feature .preview img { height: 124%; top: -12%; transform: translateY(calc(var(--drift, 0) * 9%)); transition: opacity .6s ease }
 .motion .hidden { opacity: 0; transform: translateY(44px) }
 .motion .shown {
   transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
