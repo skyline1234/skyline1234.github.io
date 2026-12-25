@@ -238,7 +238,7 @@ bands.forEach(button => button.addEventListener('click', async () => {
   if (button.getAttribute('aria-pressed') === 'true') xray.src = map.src
 }))
 
-// Each time the mouse enters a sheet, the sheet switches between paper and star chart and then stays that way.
+// Each time the mouse enters a tile, the tile switches between the open sky and a deep blue ground and then stays that way.
 // Scrolling a sheet under a resting mouse does not count, and neither does just passing over one.
 const pointer = { x: -1, y: -1 }
 let sheetUnderMouse = null
@@ -266,47 +266,93 @@ root.addEventListener('pointerleave', () => {
   enterSheet(null)
 })
 
-/* Every sheet gets its own frame, ruled by hand: one thin line of uneven dashes, and paper that is not cut quite straight. */
+/* Each tile is framed like a figure in a paper: a box with major and minor ticks on all four sides. Where the drawing
+   shows a real quantity, the ticks follow its scale and carry numbers. The other tiles have plain ticks. */
 {
-  const frame = (tile, number) => {
-    const W = tile.offsetWidth - 12, H = tile.offsetHeight - 12
-    if (W < 40 || H < 40) return
-    let seed = 48271 * (number + 3) * (number + 11) % 2147483647
-    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647
-    for (let i = 0; i < 9; i++) rnd()
-    const off = k => (rnd() * 2 - 1) * k
-    const n = v => v.toFixed(2)
-    // A slow wave with a finer tremor on top: how far a line strays at each point of its length.
-    const waver = (size, wave) => {
-      const p = [rnd() * 7, rnd() * 7, rnd() * 7], w = wave * (.8 + rnd() * .5), tilt = off(size * .9)
-      return (t, length) => size * (.6 * Math.sin(t / w + p[0]) + .4 * Math.sin(t / w * 2.7 + p[1]) + .16 * Math.sin(t / w * 9 + p[2])) + tilt * (t / length - .5)
-    }
-    // side: point along the edge, distance from the edge
-    const sides = [[W, (t, d) => [t, d]], [H, (t, d) => [W - d, t]], [W, (t, d) => [W - t, H - d]], [H, (t, d) => [d, H - t]]]
-    let ink = '', points = ''
-    for (const [length, at] of sides) {
-      const drift = waver(.8, 64), xy = (t, d) => { const [x, y] = at(t, d); return n(x) + ' ' + n(y) }
-      const count = Math.round((length - 16) / 15), step = (length - 16) / count
-      for (let i = 0; i < count; i++) {
-        const a = 8 + step * (i + .25) + off(.8), b = a + step * .5 + off(1.1), d = 7 + off(.2), h = .55 + off(.12)
-        const da = d + drift(a, length), db = d + drift(b, length) + off(.25)
-        ink += `M${xy(a, da - h)}L${xy(b, db - h + off(.1))}L${xy(b + off(.3), db + h)}L${xy(a + off(.3), da + h + off(.1))}Z`
-      }
-      const cut = waver(1.15, 48), corner = t => Math.min(1, t / 26, (length + 12 - t) / 26)
-      for (let t = 0; t < length + 12; t += 11) { const [x, y] = at(t - 6, -6 + Math.max(0, .9 + cut(t, length) * corner(t))); points += `${n(x + 6)}px ${n(y + 6)}px,` }
-    }
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path fill="#1d2233" d="${ink}"/></svg>`
-    tile.style.setProperty('--frame', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`)
-    tile.style.setProperty('--cut', `polygon(${points.slice(0, -1)})`)
-    tile.classList.add('framed')
+  // The part of a tile that its drawing covers, without the empty margins of a picture that keeps its proportions.
+  const drawn = (tile, image) => {
+    const box = tile.getBoundingClientRect(), r = image.getBoundingClientRect()
+    const wide = image.getAttribute('width') / image.getAttribute('height'), w = Math.min(r.width, r.height * wide), h = w / wide
+    const right = getComputedStyle(image).objectPosition.startsWith('100%') ? 1 : .5
+    return { x: r.left - box.left + (r.width - w) * right, y: r.top - box.top + (r.height - h) / 2, w, h }
   }
-  const all = [...document.querySelectorAll('.tile, .atlas')]
-  const sized = new ResizeObserver(list => list.forEach(({ target }) => frame(target, all.indexOf(target))))
-  all.forEach(tile => sized.observe(tile))
+  const minus = value => String(value).replace('-', '−')
+  const range = (from, to, step) => Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => +(from + i * step).toFixed(3))
+  // Each scale returns its ticks as [position, major, label].
+  const linear = (at, [from, to], minor, major, [first, last]) => range(from, to, minor).map(v => {
+    const main = Math.abs(v / major - Math.round(v / major)) < 1e-6
+    return [at(v), main, main && v >= first && v <= last ? minus(v) : '']
+  })
+  const latitudes = (middle, radius, bend, shown) => range(-90, 90, 10).map(v => [middle - radius * bend(v * Math.PI / 180), v % 30 === 0, shown.includes(v) ? minus(v) + '°' : ''])
+  const scales = {
+    // The disc shows half the sky in Galactic coordinates, seen from outside like a globe.
+    '.tiles .sky': tile => { const d = drawn(tile, tile.querySelector('.disc img')); return { left: latitudes(d.y + d.h * .4995, d.h * .484, Math.sin, [-60, -30, 0, 30, 60]), leftUnit: ['b', d.y + d.h + 12] } },
+    // The distance of the Earth from the Sun is one astronomical unit.
+    '.tiles [href="#seasons"]': tile => { const d = drawn(tile, tile.querySelector('img')); return { bottom: linear(v => d.x + d.w * (.507 + v * .441), [-3, 3], .2, 1, [-1, 1]), bottomUnit: ['AU', Math.min(d.x + d.w * 1.2, tile.offsetWidth - 9)] } },
+    '.tiles [href="#research"]': tile => { const d = drawn(tile, tile.querySelector('img')); return { bottom: linear(v => d.x + d.w * (.0571 + v * .0982), [-24, 24], 1, 3, [0, 9]).map(([x, major, label]) => [x, major, label && 2017 + +label]) } },
+    // Both globes are equal-area maps.
+    '.tiles .travels': tile => { const d = drawn(tile, tile.querySelector('img')); return { left: latitudes(d.y + d.h * .5, d.h * .476, a => Math.SQRT2 * Math.sin(a / 2), [-60, 0, 60]) } },
+    '.tiles .cloud': tile => ({ bottomUnit: ['azimuth', tile.offsetWidth / 2], leftUnit: ['altitude', tile.offsetHeight / 2] }),
+    '.tiles [href^="mailto"]': tile => ({ bottomUnit: ['time', tile.offsetWidth / 2] }),
+    '.tiles [href="#stars"]': tile => ({ bottomUnit: ['stellar mass density', tile.offsetWidth / 2], leftUnit: ['X-ray brightness', tile.offsetHeight / 2] })
+  }
+  const plain = length => {
+    const count = Math.max(2, Math.round(length / 56)) * 5
+    return Array.from({ length: count - 1 }, (_, i) => [length * (i + 1) / count, (i + 1) % 5 === 0, ''])
+  }
+  const n = v => v.toFixed(1)
+  const all = [...document.querySelectorAll('.tile, .atlas')].map(tile => {
+    const axes = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    axes.setAttribute('class', 'axes')
+    axes.setAttribute('aria-hidden', 'true')
+    tile.append(axes)
+    return [tile, axes, Object.entries(scales).find(([name]) => tile.matches(name))?.[1]]
+  })
+  const frame = ([tile, axes, scale]) => {
+    const W = tile.offsetWidth, H = tile.offsetHeight
+    if (W < 40 || H < 40) return
+    const own = scale?.(tile) ?? {}, within = length => ([at]) => at > 5 && at < length - 5
+    const bottom = (own.bottom ?? plain(W)).filter(within(W)), left = (own.left ?? plain(H)).filter(within(H))
+    let lines = `M.5 .5H${W - .5}V${H - .5}H.5Z`, words = ''
+    for (const [x, major] of bottom) { const t = major ? 8 : 4; lines += `M${n(x)} 0v${t}M${n(x)} ${H}v-${t}` }
+    for (const [y, major] of left) { const t = major ? 8 : 4; lines += `M0 ${n(y)}h${t}M${W} ${n(y)}h-${t}` }
+    const under = (text, x, unit) => { words += `<text class="${unit}" x="${n(x)}" y="${H + 14}">${text}</text>` }
+    const beside = (text, y, unit) => { words += `<text class="left ${unit}" transform="translate(-6 ${n(y)}) rotate(-90)">${text}</text>` }
+    for (const [x, , text] of bottom) if (text !== '') under(text, x, '')
+    for (const [y, , text] of left) if (text !== '') beside(text, y, '')
+    if (own.bottomUnit) under(...own.bottomUnit, 'unit')
+    if (own.leftUnit) beside(...own.leftUnit, 'unit')
+    axes.innerHTML = `<path d="${lines}"/>${words}`
+  }
+  const sized = new ResizeObserver(list => list.forEach(({ target }) => frame(all.find(([tile]) => tile === target))))
+  all.forEach(([tile]) => sized.observe(tile))
 }
 
-/* Every few seconds a thin shooting star crosses the sky behind the sheets. Paper hides the sky, so each star takes the
-   most open of several random paths: the name, sheets that are star charts, and the space around the page.
+/* Tiles below the window wait unseen and glide in, once, when the visitor scrolls to them. Tiles next to each other
+   follow one another. Tiles that are in or above the window at the start are simply there. */
+{
+  const first = new WeakSet()
+  const arrivals = new IntersectionObserver(list => {
+    let place = 0
+    for (const { target, isIntersecting, boundingClientRect } of list) {
+      if (!isIntersecting && !first.has(target) && boundingClientRect.top > 0) target.classList.add('waiting')
+      else if (isIntersecting || boundingClientRect.top <= 0) {
+        arrivals.unobserve(target)
+        if (target.classList.contains('waiting')) {
+          target.style.setProperty('--wait', place++ * .09 + 's')
+          target.classList.add('arriving')
+          target.classList.remove('waiting')
+          setTimeout(() => target.classList.remove('arriving'), 1300 + place * 90)
+        }
+      }
+      first.add(target)
+    }
+  }, { rootMargin: '0px 0px -60px' })
+  document.querySelectorAll('.tile').forEach(tile => arrivals.observe(tile))
+}
+
+/* Every few seconds a thin shooting star crosses the sky behind the sheets. The blue ground of a tile hides
+   the sky, so each star takes the most open of several random paths.
    The stars are thin, short and rare, so they also run when the visitor's system asks for reduced motion. */
 {
   const sky = document.querySelector('.night')
@@ -317,7 +363,7 @@ root.addEventListener('pointerleave', () => {
       const way = travel * step / 13 + length * .7, px = x + Math.cos(turn) * way, py = y + Math.sin(turn) * way
       if (px < 0 || py < 0 || px >= innerWidth || py >= innerHeight) continue
       const sheet = document.elementFromPoint(px, py)?.closest('.tile')
-      if (!sheet || sheet.classList.contains('intro') !== sheet.classList.contains('lit')) open++
+      if (!sheet?.classList.contains('lit')) open++
     }
     return open
   }
@@ -344,6 +390,111 @@ root.addEventListener('pointerleave', () => {
     setTimeout(shoot, between(4000, 12000))
   }
   setTimeout(shoot, 2000)
+}
+
+/* Christmas lights and snow. They are on from 1 December to 6 January by the visitor's calendar. The snowflake on the name
+   tile switches them on or off at any time, and the browser remembers that choice. */
+{
+  const decorate = () => {
+    const layer = (name, parent) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      svg.setAttribute('class', name)
+      svg.setAttribute('aria-hidden', 'true')
+      parent.append(svg)
+      return svg
+    }
+    const n = v => v.toFixed(1)
+    // The same "random" numbers each time, so that nothing jumps when the window changes size.
+    const numbers = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647
+
+    // The lights hang in swags from the upper edge of the name tile.
+    const intro = document.querySelector('.intro'), garland = layer('garland', intro)
+    const colours = ['#f0c063', '#e0685a', '#8fc1ea', '#f6efd8', '#7dbb8e']
+    const hang = () => {
+      const W = intro.offsetWidth, rnd = numbers(2412), swags = Math.max(2, Math.round(W / 215)), span = W / swags
+      let drawing = '', k = 0
+      for (let i = 0; i < swags; i++) {
+        const x0 = i * span, depth = (W < 640 ? 13 : 30) * (.85 + rnd() * .4), at = t => [x0 + span * t, depth * 4 * t * (1 - t)]
+        const count = Math.round(span / 36)
+        let bulbs = ''
+        for (let j = 0; j < count; j++) {
+          const [x, y] = at((j + .5) / count), late = -rnd() * 9
+          bulbs += `<g class="bulb" style="--x:${n(x)}px;--y:${n(y)}px;--c:${colours[k++ % colours.length]};--late:${n(late)}s"><circle class="glow" style="fill:url(#glow-${(k - 1) % colours.length})" cx="${n(x)}" cy="${n(y + 10)}" r="22"/>`
+            + `<path class="glass" d="M${n(x - 2)} ${n(y + 4)}c-4 4-3.6 9.5 2 13c5.6-3.5 6-9 2-13z"/><path class="cap" d="M${n(x - 2.2)} ${n(y)}h4.4v4.6h-4.4z"/></g>`
+        }
+        drawing += `<g class="swag" style="--late:${n(-rnd() * 9)}s"><path class="wire" d="M${n(x0)} 0Q${n(x0 + span / 2)} ${n(depth * 2)} ${n(x0 + span)} 0"/>${bulbs}</g>`
+      }
+      const glows = colours.map((colour, i) => `<radialGradient id="glow-${i}"><stop stop-color="${colour}" stop-opacity=".9"/><stop offset=".4" stop-color="${colour}" stop-opacity=".38"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient>`)
+      garland.innerHTML = `<defs>${glows.join('')}</defs>${drawing}`
+    }
+    new ResizeObserver(hang).observe(intro)
+
+    // The snow lies in two soft drifts, deeper towards the corners of the window.
+    const snow = layer('snow', document.body)
+    const pile = () => {
+      const W = root.clientWidth, H = 140, deep = W < 640 ? 38 : 60, rnd = numbers(612)
+      snow.setAttribute('viewBox', `0 0 ${W} ${H}`)
+      const drift = (base, size, corner) => {
+        const waves = [[520, 1], [210, .45], [61, .12], [23, .06]].map(([length, share]) => [length * (.8 + rnd() * .5), share * size, rnd() * 7])
+        let line = ''
+        for (let x = 0; x <= W + 6; x += 6) {
+          const edge = Math.min(x, W - x), y = base + corner * Math.exp(-edge / 90) + waves.reduce((sum, [length, high, from]) => sum + high * Math.sin(x / length * 6.283 + from), 0)
+          line += `L${x} ${n(H - Math.max(6, y))}`
+        }
+        return `M0 ${H}${line}L${W + 6} ${H}Z`
+      }
+      // Shaded with fine dots like the other drawings: light grains on the crests, blue ones further down.
+      const back = drift(deep + 14, 9, 24), front = drift(deep, 7, 17), dots = [[], []]
+      for (let i = 0; i < W * deep / 28; i++) {
+        const low = rnd()
+        dots[low > .45 ? 1 : 0].push(`M${n(rnd() * W)} ${n(H - (deep + 30) * (1 - low))}h.01`)
+      }
+      snow.innerHTML = '<defs><linearGradient id="snow-back" x2="0" y2="1"><stop stop-color="#8ea6c0"/><stop offset=".8" stop-color="#4b6480"/></linearGradient><linearGradient id="snow-front" x2="0" y2="1"><stop stop-color="#eef3f8"/><stop offset="1" stop-color="#a3b7cc"/></linearGradient>'
+        + `<clipPath id="snow-all"><path d="${back}"/></clipPath></defs><path fill="url(#snow-back)" d="${back}"/><path fill="url(#snow-front)" d="${front}"/>`
+        + `<g clip-path="url(#snow-all)" stroke-linecap="round"><path stroke="#fff" stroke-width="1.3" stroke-opacity=".75" d="${dots[0].join('')}"/><path stroke="#4a6585" stroke-width="1.1" stroke-opacity=".6" d="${dots[1].join('')}"/></g>`
+    }
+    pile()
+    addEventListener('resize', pile, { passive: true })
+
+    // Some of it lies on the upper edge of the coffee figure and floats along with it.
+    const float = document.querySelector('.float'), figure = float.querySelector('img'), cap = layer('snowcap', float)
+    const settle = () => {
+      const whole = figure.currentSrc.includes('small'), size = figure.offsetWidth
+      if (!size) return
+      // The whole figure has its title above the box, the small one shows the box alone.
+      const left = whole ? size * .145 : 0, W = whole ? size * .823 : size, edge = whole ? figure.offsetHeight * .134 : 0
+      const deep = whole ? Math.min(W * .055, figure.offsetHeight * .036) : W * .13, rnd = numbers(77), turns = [rnd() * 7, rnd() * 7, rnd() * 7]
+      const wave = (t, size) => size * (.55 * Math.sin(t * 7.5 + turns[0]) + .3 * Math.sin(t * 17 + turns[1]) + .15 * Math.sin(t * 41 + turns[2]))
+      const rim = Array.from({ length: 41 }, (_, i) => i / 40), round = t => Math.min(1, Math.sin(Math.PI * t) * 3.2) ** .5
+      const top = grow => rim.map(t => `${n(-2 + t * (W + 4))} ${n(1.5 - round(t) * deep * (grow + wave(t, .22)))}`)
+      const under = [...rim].reverse().map(t => `${n(-2 + t * (W + 4))} ${n(1.5 + round(t) * deep * (.16 + wave(t + 3, .16)))}`)
+      const outline = `M${top(.8).join('L')}L${under.join('L')}Z`
+      let grains = ['', '']
+      for (let i = 0; i < W * deep / 9; i++) { const low = rnd(); grains[low > .5 ? 1 : 0] += `M${n(rnd() * W)} ${n(deep * (low * 1.3 - 1.05))}h.01` }
+      cap.style.cssText = `left:${n(left)}px;top:${n(edge)}px;width:${n(W)}px`
+      cap.innerHTML = `<defs><clipPath id="cap"><path d="${outline}"/></clipPath></defs><path fill="url(#snow-front)" d="${outline}"/>`
+        + `<g clip-path="url(#cap)" stroke-linecap="round"><path stroke="#fff" d="${grains[0]}"/><path stroke="#4a6585" stroke-opacity=".6" stroke-width=".9" d="${grains[1]}"/></g>`
+    }
+    figure.addEventListener('load', settle)
+    new ResizeObserver(settle).observe(figure)
+  }
+
+  const flake = document.querySelector('.snowflake'), today = new Date(), month = today.getMonth()
+  let choice = null, decorated = false
+  try { choice = localStorage.getItem('christmas') } catch {}
+  const show = on => {
+    if (on && !decorated) { decorated = true; decorate() }
+    root.classList.toggle('christmas', on)
+    flake.setAttribute('aria-pressed', on)
+    flake.title = on ? 'Turn off Christmas lights and snow' : 'Turn on Christmas lights and snow'
+  }
+  show(choice ? choice === 'on' : month === 11 || (month === 0 && today.getDate() <= 6))
+  flake.hidden = false
+  flake.addEventListener('click', () => {
+    const on = !root.classList.contains('christmas')
+    show(on)
+    try { localStorage.setItem('christmas', on ? 'on' : 'off') } catch {}
+  })
 }
 
 /* All text, redrawn as an old engraving prints it: slightly soft edges and uneven ink. */
@@ -400,15 +551,11 @@ root.addEventListener('pointerleave', () => {
   let src;
 
   function draw(tile) {
-    const box = tile.getBoundingClientRect(), shift = tile.clientLeft;
+    if (tile.classList.contains('arriving')) { setTimeout(later, 1500, tile); return; }
     tile.querySelectorAll(':scope > .scan').forEach((c) => c.remove());
     tile.classList.add('probe'); tile.classList.remove('scanned');
-    const lit = tile.classList.contains('lit'), runs = letters(tile, box), colours = {};
-    for (const on of [false, true]) {
-      tile.classList.toggle('lit', on);
-      colours[on !== tile.classList.contains('intro')] = runs.map((r) => getComputedStyle(r.el).color);
-    }
-    tile.classList.toggle('lit', lit);
+    const box = tile.getBoundingClientRect(), shift = tile.clientLeft;     // measured once the tile stands still
+    const runs = letters(tile, box), colours = runs.map((r) => getComputedStyle(r.el).color);
     const sheets = [];
     // Large type gets fewer pixels, so that all sizes look equally crisp.
     for (const [from, to, scale] of [[0, 22, 1.8], [22, 31, 1.6], [31, 999, 1.3]]) {
@@ -417,13 +564,13 @@ root.addEventListener('pointerleave', () => {
       const all = part.flatMap(([r]) => r.marks), top = Math.floor(Math.min(...all.map((m) => m[2]))) - 4, bottom = Math.ceil(Math.max(...all.map((m) => m[2] + m[3]))) + 4;
       const left = Math.floor(Math.min(...all.map((m) => m[1]))) - 4, right = Math.ceil(Math.max(...all.map((m) => m[1] + m[2 + 1]))) + 4;
       const w = Math.ceil((right - left) * scale), h = Math.ceil((bottom - top) * scale);
-      for (const light of tile.matches('.tile') ? [false, true] : [false]) {
+      {
         const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
-        canvas.className = light ? 'scan light' : 'scan'; canvas.width = w; canvas.height = h; canvas.setAttribute('aria-hidden', 'true');
+        canvas.className = 'scan'; canvas.width = w; canvas.height = h; canvas.setAttribute('aria-hidden', 'true');
         canvas.style.cssText = `left:${left - shift}px;top:${top}px;width:${w / scale}px;height:${h / scale}px`;
         ctx.scale(scale, scale); ctx.lineJoin = 'round';
         for (const [r, i] of part) {
-          ctx.font = r.font; ctx.fillStyle = ctx.strokeStyle = colours[light][i]; ctx.lineWidth = r.size * .012;
+          ctx.font = r.font; ctx.fillStyle = ctx.strokeStyle = colours[i]; ctx.lineWidth = r.size * .012;
           const m = ctx.measureText('H'), up = m.fontBoundingBoxAscent, tall = up + m.fontBoundingBoxDescent;
           for (const [s, x, y, height] of r.marks) { const b = y - top + (height - tall) / 2 + up; ctx.fillText(s, x - left, b); ctx.strokeText(s, x - left, b); }
         }
@@ -451,7 +598,7 @@ root.addEventListener('pointerleave', () => {
     if (sizes.get(target) !== size) { sizes.set(target, size); later(target); }
   }));
   const changed = new MutationObserver((list) => list.forEach((m) => {
-    if ([...m.addedNodes, ...m.removedNodes].some((n) => n.className?.includes?.('scan'))) return;
+    if (m.target.closest?.('.axes, .garland') || [...m.addedNodes, ...m.removedNodes].some((n) => n.className?.includes?.('scan'))) return;
     const tile = (m.target.closest ? m.target : m.target.parentElement)?.closest('.tile, .viewer, .atlas');
     if (tile) later(tile);
   }));
