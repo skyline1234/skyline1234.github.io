@@ -1,12 +1,7 @@
 const root = document.documentElement
 document.getElementById('year').textContent = new Date().getFullYear()
 
-const mug = document.querySelector('.mug')
-const markScroll = () => {
-  root.classList.toggle('scrolled', scrollY > innerHeight * .8)
-  // The coffee is finished at the end of the page.
-  mug.style.setProperty('--drunk', Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)).toFixed(3))
-}
+const markScroll = () => root.classList.toggle('scrolled', scrollY > innerHeight * .8)
 addEventListener('scroll', markScroll, { passive: true })
 markScroll()
 
@@ -55,6 +50,124 @@ dialog.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showFigure(index - 1)
   if (event.key === 'ArrowRight') showFigure(index + 1)
 })
+
+// The floating caffeine figure opens large.
+{
+  const caffeine = document.querySelector('#caffeine')
+  document.querySelector('.mug').addEventListener('click', event => {
+    if (!caffeine.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return
+    event.preventDefault()
+    caffeine.showModal()
+  })
+  caffeine.addEventListener('click', () => caffeine.close())
+}
+
+// The world map: Europe and the two halves of the globe, with the places from travels/places.js. The map loads on the first visit.
+{
+  const travels = document.querySelector('#travels')
+  const link = document.querySelector('a[href="#travels"]')
+  const svg = (name, attributes, ...children) => {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', name)
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value)
+    element.append(...children)
+    return element
+  }
+  const list = travels.querySelector('.places')
+  const visited = [...new Set(places.map(place => place.country).filter(Boolean))]
+  travels.querySelector('.tally').textContent = visited.length + (visited.length === 1 ? ' country' : ' countries')
+  const label = place => place.name ?? place.country
+  list.replaceChildren(...places.map((place, i) => {
+    const item = document.createElement('li')
+    const number = document.createElement('b')
+    number.textContent = i + 1
+    item.append(number, label(place))
+    return item
+  }))
+  const follow = (element, number) => {
+    const highlight = on => [list.children[number], ...travels.querySelectorAll(`[data-place="${number}"]`)].forEach(e => e.classList.toggle('chosen', on))
+    element.addEventListener('pointerenter', () => highlight(true))
+    element.addEventListener('pointerleave', () => highlight(false))
+    return element
+  }
+  ;[...list.children].forEach(follow)
+
+  // Equal-area projection, the same as for the maps in travels/world.js.
+  const project = (place, map) => {
+    const rad = Math.PI / 180, turn = (place.lon - map.lon) * rad, north = place.lat * rad, centre = map.lat * rad
+    const facing = Math.sin(centre) * Math.sin(north) + Math.cos(centre) * Math.cos(north) * Math.cos(turn)
+    if (facing < Math.cos(map.angle * rad)) return null
+    const k = 125 / Math.sin(map.angle * rad / 2) * Math.sqrt(2 / (1 + facing))
+    return [270 + k * Math.cos(north) * Math.sin(turn), 270 - k * (Math.cos(centre) * Math.sin(north) - Math.sin(centre) * Math.cos(north) * Math.cos(turn))]
+  }
+
+  function draw() {
+    const marked = new Set()
+    const maps = [['europe', 'Map of Europe'], ['east', 'Map of the eastern half of the world'], ['west', 'Map of the western half of the world']].map(([side, title]) => {
+      const map = world[side], letter = side === 'europe' ? 14 : 27, taken = [], marks = []
+      const clash = a => taken.filter(b => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]).length
+      places.forEach((place, i) => {
+        const at = place.name ? project(place, map) : map.middle[place.country]
+        // Each number appears once: on the map of Europe, or else on the globe.
+        if (!at || marked.has(i) || Math.hypot(at[0] - 270, at[1] - 270) > 244) return
+        marked.add(i)
+        const number = svg('text', { 'font-size': letter })
+        number.textContent = i + 1
+        const name = svg('title', {})
+        name.textContent = label(place)
+        const [x, y] = at, w = letter * .6 * String(i + 1).length, h = letter * .95
+        const spots = place.name
+          ? [[7, -h / 2], [-7 - w, -h / 2], [-w / 2, -8 - h], [-w / 2, 7], [6, -h - 3], [6, 3], [-6 - w, -h - 3], [-6 - w, 3], [14, -h / 2], [-14 - w, -h / 2]]
+          : [[-w / 2, -h / 2], [-w / 2, h * .4], [-w / 2, -h * 1.4], [w * .5, -h / 2], [-w * 1.5, -h / 2]]
+        const boxes = spots.map(([dx, dy]) => [x + dx, y + dy, x + dx + w, y + dy + h])
+        const box = boxes.reduce((best, a) => clash(a) < clash(best) ? a : best)
+        taken.push(box, ...place.name ? [[x - 6, y - 6, x + 6, y + 6]] : [])
+        number.setAttribute('x', box[0] + w / 2)
+        number.setAttribute('y', box[1] + h * .87)
+        const dot = place.name ? [svg('circle', { cx: x, cy: y, r: 4.2 })] : []
+        marks.push(follow(svg('g', { class: 'mark', 'data-place': i }, name, svg('circle', { class: 'reach', cx: x, cy: y, r: letter * .8 }), ...dot, number), i))
+      })
+      const ticks = Array.from({ length: 72 }, (_, i) => {
+        const a = i * Math.PI / 36, r = i % 3 ? 259 : 262
+        return `M${270 + 256 * Math.cos(a)} ${270 + 256 * Math.sin(a)}L${270 + r * Math.cos(a)} ${270 + r * Math.sin(a)}`
+      }).join('')
+      return svg('svg', { class: side, viewBox: '4 4 532 532', role: 'img', 'aria-label': title },
+        svg('circle', { class: 'rim', cx: 270, cy: 270, r: 264 }),
+        svg('path', { class: 'ticks', d: ticks }),
+        svg('circle', { class: 'sea', cx: 270, cy: 270, r: 250 }),
+        ...[13, 8.5, 4.5].map(width => svg('path', { class: 'water', d: map.land, 'stroke-width': width })),
+        svg('path', { class: 'grid', d: map.grid }),
+        svg('path', { class: 'land', d: map.land }),
+        ...visited.filter(name => map.countries[name]).map(name => {
+          const i = places.findIndex(place => place.country === name && !place.name)
+          const area = svg('path', { class: 'visited', d: map.countries[name] })
+          if (i < 0) return area
+          area.dataset.place = i
+          return follow(area, i)
+        }),
+        svg('path', { class: 'borders', d: map.borders }),
+        svg('path', { class: 'coast', d: map.land }),
+        ...map.inset ? [svg('path', { class: 'inset', d: map.inset })] : [],
+        svg('circle', { class: 'edge', cx: 270, cy: 270, r: 256 }), svg('circle', { class: 'edge', cx: 270, cy: 270, r: 250 }),
+        ...marks)
+    })
+    travels.querySelector('.globes').replaceChildren(...maps)
+  }
+
+  link.addEventListener('click', event => {
+    event.preventDefault()
+    travels.showModal()
+    if (travels.querySelector('.globes svg') || document.querySelector('script[src^="travels/world.js"]')) return
+    const script = document.createElement('script')
+    script.src = 'travels/world.js?v=2'
+    script.onload = draw
+    script.onerror = () => script.remove()
+    document.head.append(script)
+  })
+  travels.querySelector('.dismiss').addEventListener('click', () => travels.close())
+  travels.addEventListener('click', event => {
+    if (event.target === travels) travels.close()
+  })
+}
 
 // CloudSea outlook, from the same file as the CloudSea page. Dates and hours follow Berlin time.
 function showOutlook() {
@@ -187,7 +300,7 @@ root.addEventListener('pointerleave', () => {
     tile.style.setProperty('--cut', `polygon(${points.slice(0, -1)})`)
     tile.classList.add('framed')
   }
-  const all = [...document.querySelectorAll('.tile')]
+  const all = [...document.querySelectorAll('.tile, .atlas')]
   const sized = new ResizeObserver(list => list.forEach(({ target }) => frame(target, all.indexOf(target))))
   all.forEach(tile => sized.observe(tile))
 }
@@ -339,10 +452,10 @@ root.addEventListener('pointerleave', () => {
   }));
   const changed = new MutationObserver((list) => list.forEach((m) => {
     if ([...m.addedNodes, ...m.removedNodes].some((n) => n.className?.includes?.('scan'))) return;
-    const tile = (m.target.closest ? m.target : m.target.parentElement)?.closest('.tile, .viewer');
+    const tile = (m.target.closest ? m.target : m.target.parentElement)?.closest('.tile, .viewer, .atlas');
     if (tile) later(tile);
   }));
-  document.fonts.ready.then(() => document.querySelectorAll('.tile, .viewer, .label, footer').forEach((tile) => {
+  document.fonts.ready.then(() => document.querySelectorAll('.tile, .viewer, .atlas, footer').forEach((tile) => {
     resized.observe(tile);
     changed.observe(tile, { childList: true, characterData: true, subtree: true, attributeFilter: ['aria-pressed'] });
   }));

@@ -44,13 +44,13 @@ a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness:
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: #fcf8ef url(assets/plates/cream.webp) var(--at, 0 0) / 700px;
+  background: linear-gradient(#6e4c1021, #6e4c1021), #fcf8ef url(assets/plates/cream.webp) var(--at, 0 0) / 700px;
   box-shadow: inset 0 0 var(--fade, 30px) #c4852f73, inset 0 0 12px #a8692a4d;
   transition: opacity .9s ease-out;
 }
 /* The same paper with a wash of slate blue */
 .printed { fill: url(#blue) }
-.blue::before { background: #bccbd5 url(assets/plates/blue.webp) var(--at, 0 0) / 700px; box-shadow: inset 0 0 34px #46586840, inset 0 0 11px #46586838 }
+.blue::before { background: linear-gradient(#1c283417, #1c283417), #bccbd5 url(assets/plates/blue.webp) var(--at, 0 0) / 700px; box-shadow: inset 0 0 34px #46586840, inset 0 0 11px #46586838 }
 .blue { --soft: #1c232b; --link: #521a18 }
 .tile.blue :is(img, .plate, .orbits) { mix-blend-mode: normal }
 /* Sheets let a little of the sky through and look as bright as the paper of that plate. When the mouse enters, they
@@ -65,10 +65,10 @@ html :is(.intro:not(.lit), .lit:not(.intro)) { --ink: #f3ead2; --soft: #d8cdb4; 
 :is(.intro:not(.lit), .lit:not(.intro))::after { opacity: .82 }
 :is(.intro:not(.lit), .lit:not(.intro))::after, :is(.intro:not(.lit), .lit:not(.intro)) > img, :is(.intro:not(.lit), .lit:not(.intro)) .waves { filter: invert(1) hue-rotate(180deg) brightness(1.5) saturate(.8) }
 :is(.intro:not(.lit), .lit:not(.intro)) > img, :is(.intro:not(.lit), .lit:not(.intro)) .orbits { mix-blend-mode: normal }
-:is(.intro:not(.lit), .lit:not(.intro)) > img:is([src*="maps"], [src*="venus"]) { filter: none }
+:is(.intro:not(.lit), .lit:not(.intro)) > img:is([src*="maps"], [src*="venus"], [src*="travels"]) { filter: none }
 .lit, .lit::before, .lit::after, .lit > img, .lit .waves { transition-duration: .3s }
 
-.tile::after {
+.tile::after, .atlas::after {
   content: "";
   position: absolute;
   inset: 6px;
@@ -84,7 +84,7 @@ html :is(.intro:not(.lit), .lit:not(.intro)) { --ink: #f3ead2; --soft: #d8cdb4; 
 .tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(8, minmax(118px, auto));
+  grid-template-rows: repeat(8, minmax(106px, auto));
   gap: var(--gap);
   width: min(1180px, 100% - 40px);
   margin: 0 auto;
@@ -92,7 +92,7 @@ html :is(.intro:not(.lit), .lit:not(.intro)) { --ink: #f3ead2; --soft: #d8cdb4; 
 }
 a.tile { text-decoration: none }
 a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
-.intro { grid-area: 1 / 1 / 5 / 4; display: flex; flex-direction: column; justify-content: center; padding: 40px 76px; text-align: center }
+.intro { grid-area: 1 / 1 / 5 / 4; display: flex; flex-direction: column; justify-content: center; padding: 32px 116px; text-align: center }
 /* The name, drawn after the title of the plate "Comets and Aerolites", as one picture and a shadow that changes colour */
 .intro h1 { width: calc(100% + 56px); margin: 0 -28px }
 .intro h1 span { display: block; position: relative }
@@ -104,7 +104,7 @@ a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
 .two-lines { --s: url(assets/plates/name-a-shadow.webp) }
 .second { --s: url(assets/plates/name-b-shadow.webp) }
 .intro p { text-wrap: balance; margin-top: 26px; font-size: clamp(21px, 2.3vw, 28px); line-height: 1.3 }
-.contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 78px; font-size: 24px; }
+.contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 62px; font-size: 24px; }
 .contacts a { text-decoration: none; border-bottom: 1px solid transparent }
 .contacts a:hover { border-color: currentColor }
 
@@ -123,6 +123,24 @@ a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
 .sky h2 a:hover { text-decoration: underline }
 .sky > p { margin-top: 6px; font-size: 18px; line-height: 1.24 }
 .lights { width: 100%; max-width: 300px }
+@media (min-width: 1081px) {
+  .skills { grid-row-end: 6; padding: 20px 28px 10px }
+  .skills .orbits { max-width: 128px }
+  .skills h2 { margin: 6px 0; font-size: 34px }
+  .skills dd { margin-bottom: 6px }
+  .travels { grid-area: 6 / 4 / 7 / 5 }
+  .sky { padding: 28px 20px 24px }
+  /* The free height is shared out between the disc, the waves and the title. */
+  .sky .lights { flex: 1; display: flex; flex-direction: column }
+  .sky .waves { margin-top: auto }
+  .sky .sides { margin-bottom: auto }
+  .sky h2 { margin-top: 0; font-size: clamp(28px, 2.45vw, 35px); white-space: nowrap }
+  .sky > p { margin-top: 9px; font-size: 19px }
+  a.papers b { font-size: 31px }
+  a.small { padding: 18px 26px 18px }
+  a.cloud { padding: 24px 26px 18px }
+}
+.travels img { height: 88% }
 .waves { width: 100%; margin-top: 16px }
 .sides { display: flex; justify-content: space-around; font-size: 17px; margin-top: 4px }
 
@@ -211,10 +229,10 @@ a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
 .publication strong { font-weight: 400; color: var(--ink) }
 
 footer { padding: 42px 20px; text-align: center; color: #d8cdb4; font-size: 17px }
-.up { position: fixed; right: 20px; bottom: 20px; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--ink); border-radius: 50%; background: #faf5e9; color: var(--ink); text-decoration: none; font-size: 22px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s }
+.up { position: fixed; right: 20px; bottom: 20px; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--ink); border-radius: 50%; background: #eae2d0; color: var(--ink); text-decoration: none; font-size: 22px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s }
 .scrolled .up { opacity: 1; visibility: visible }
 
-dialog { width: min(1240px, 100% - 24px); max-height: calc(100dvh - 24px); padding: 20px; border: 1px solid var(--ink); background: #faf5e9; color: var(--ink) }
+dialog { width: min(1240px, 100% - 24px); max-height: calc(100dvh - 24px); padding: 20px; border: 1px solid var(--ink); background: #eae2d0; color: var(--ink) }
 dialog::backdrop { background: #050609e0 }
 dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contain }
 .dismiss { display: block; margin: 0 0 12px auto; width: 44px; height: 44px; padding: 9px }
@@ -224,10 +242,43 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
 .viewer p { text-align: center }
 .viewer button { flex: none; min-width: 48px }
 
+/* The world map opens as one large plate */
+#travels { width: min(1180px, 100% - 24px); padding: 0; border: 0; background: none }
+.atlas { position: relative; isolation: isolate; padding: 40px 48px 34px; text-align: center; --link: #6e2a26; --soft: #38322d }
+.atlas::before { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut, none); background: linear-gradient(#6e4c1021, #6e4c1021), #fcf8ef url(assets/plates/cream.webp) 0 0 / 700px; box-shadow: inset 0 0 72px #c4852f73, inset 0 0 12px #a8692a4d }
+.atlas .dismiss { position: absolute; z-index: 2; top: 26px; right: 28px; margin: 0; border: 0; background: none; cursor: pointer }
+.atlas h2 { padding: 0 44px; font-size: 38px; line-height: 1.1 }
+.tally { margin-top: 6px; font-size: 19px; color: var(--soft) }
+.globes { display: grid; grid-template: 1fr 1fr / 1fr 2.04fr; gap: 12px 18px; width: min(100%, (100dvh - 300px) * 1.5); min-width: min(100%, 640px); aspect-ratio: 1.503; margin: 16px auto 14px }
+.globes .europe { grid-area: 1 / 2 / 3 / 3 }
+.globes svg { width: 100%; height: auto }
+.globes :is(path, circle) { fill: none; stroke: #1d2233; stroke-linejoin: round }
+.globes .rim { fill: #efe3c2; stroke-width: 1.1 }
+.globes .ticks { stroke-width: .8 }
+.globes .sea { fill: url(#blue); stroke: none }
+.globes .water { stroke: #4d6c80; opacity: .13 }
+.globes .grid { stroke-width: .5; opacity: .32 }
+.globes .land { fill: #f3ebd6; stroke: none }
+.globes .visited { fill: #d9b05f; stroke: none; transition: fill .2s }
+.globes .visited.chosen { fill: #c98b4a }
+.globes .inset { stroke: #a4443a; stroke-width: 2; stroke-dasharray: 7 5 }
+.globes .europe .borders { stroke-width: .7; opacity: .6 }
+.globes :is(.east, .west) :is(.coast, .edge, .rim) { stroke-width: 1.5 }
+.globes .borders { stroke-width: .5; opacity: .42 }
+.globes .coast { stroke-width: .9 }
+.globes .edge { stroke-width: 1 }
+.globes .mark circle { fill: #a4443a; stroke: #14131a; stroke-width: .9; transition: r .2s }
+.globes .mark .reach { fill: transparent; stroke: none }
+.globes .chosen circle:not(.reach) { r: 6.5px }
+.globes text { pointer-events: none; letter-spacing: 0; text-anchor: middle; fill: #14131a; stroke: #f8f2e3; stroke-width: .16em; -webkit-text-stroke: 0; paint-order: stroke; stroke-linejoin: round }
+.places { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 23px; margin: 0 auto; padding: 0; list-style: none; font-size: 19px }
+.places b { display: inline-block; margin-right: 8px; font-weight: 400; color: var(--link) }
+.places .chosen { text-decoration: underline; text-underline-offset: .2em }
+
 @media (max-width: 1080px) {
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; padding-top: 24px }
   .tiles > * { grid-area: auto }
-  .intro { grid-column: 1 / -1; min-height: 400px }
+  .intro { grid-column: 1 / -1; min-height: 360px }
   .contacts { margin-top: 48px }
   .skills { grid-column: 1 / -1; display: grid; grid-template-columns: 250px 1fr; gap: 0 32px; padding: 34px 40px; align-items: center }
   .skills .orbits { grid-row: 1 / 3 }
@@ -235,6 +286,7 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
   .skills dl { align-self: start }
   .sky { gap: 14px }
   .cloud { min-height: 330px }
+  .travels { order: 1; grid-column: 1 / -1 }
   .small { height: 128px }
   .sheet { padding: 40px }
   .split, #xray-sky { grid-template-columns: minmax(0, 1fr); gap: 28px }
@@ -246,7 +298,7 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
   .tiles, .sheets { width: calc(100% - 20px) }
   .tiles { padding-top: 10px }
   .sheets { margin-top: 40px }
-  .intro { padding: 44px 32px; min-height: 0 }
+  .intro { padding: 34px 40px; min-height: 0 }
   .intro h1 { width: auto; margin: 0 -8px }
   .intro h1 .one { display: none }
   .intro h1 .two-lines { display: block }
@@ -260,6 +312,14 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
   .name { font-size: 21px; text-align: center }
   .papers .name { flex: none; font-size: 16px }
   .papers b { display: inline; font-size: 23px }
+  .atlas { padding: 34px 22px 28px }
+  .atlas h2 { font-size: 28px }
+  .globes { grid-template: auto / 1fr 1fr; min-width: 0; width: 100%; aspect-ratio: auto; gap: 10px }
+  .globes .europe { grid-area: 1 / 1 / 2 / 3 }
+  .globes .west { order: -1 }
+  .europe text { font-size: 19px }
+  :is(.east, .west) text { font-size: 38px }
+  .places { display: grid; grid-template-columns: 1fr 1fr; justify-items: start; gap: 4px 12px; padding: 0 10px }
   .sheet { padding: 36px 30px }
   .half { grid-column: 1 / -1 }
   .sheet h2 { font-size: 32px }
@@ -270,24 +330,31 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
   .seasons figcaption { font-size: 14.5px }
   .outlook div { flex-wrap: wrap; gap: 0 16px }
 }
-/* A coffee floats at the bottom of the window. It goes down as the page scrolls, and a click refills it. */
-.mug { position: fixed; z-index: 2; right: 12px; bottom: 14px; width: 62px; color: #e9dcc0; text-align: center; text-decoration: none }
-.mug svg { width: 100%; overflow: visible; filter: blur(.2px) saturate(.76) drop-shadow(0 3px 5px #0008) }
-.float { display: block; animation: float 3.6s ease-in-out infinite alternate }
-@keyframes float { from { translate: 0 2px } to { translate: 0 -6px } }
-.label { display: none; margin-top: 8px; font-size: 16px; line-height: 1.2; text-wrap: balance }
-.coffee { transform: translateY(calc(var(--drunk, 0) * 46px)); transition: transform .3s }
-.steam { opacity: calc(1 - var(--drunk, 0)); transition: opacity .3s }
+/* The caffeine figure floats at the bottom of the window, light ink on the sky. Over the pale tiles it gets a dark ground. */
+.mug { position: fixed; z-index: 2; right: 14px; bottom: 16px; width: 92px }
+.mug img { display: block; width: 100%; height: auto }
+.float { display: block; animation: bob 2.6s ease-in-out infinite alternate, tilt 3.7s ease-in-out infinite alternate, sway 4.9s ease-in-out infinite alternate }
+/* Three rhythms that never quite repeat together */
+@keyframes bob { from { translate: 0 5px } to { translate: 0 -15px } }
+@keyframes tilt { from { rotate: -3deg } to { rotate: 3deg } }
+@keyframes sway { from { transform: translateX(-4px) } to { transform: translateX(4px) } }
 @media (max-width: 1239px) {
-  .up { display: none }
-  footer { padding-bottom: 104px }
+  .float { background: #0a0d16eb; box-shadow: 0 0 0 5px #0a0d16eb, 0 4px 16px #0008 }
+  .up { right: auto; left: 12px }
+  footer { padding-bottom: 124px }
 }
 @media (min-width: 1240px) {
   .tiles, .sheets { width: min(1180px, 100% - 240px) }
-  .mug { right: auto; left: clamp(8px, (100vw - 1180px) / 4 - 54px, 60px); bottom: 18px; width: 100px }
-  .mug svg { width: 92px; margin: 0 auto }
-  .label { display: block }
+  .mug { --margin: max(120px, (100vw - 1180px) / 2); right: auto; left: 10px; bottom: 20px; width: min(var(--margin) - 24px, 42dvh, 380px) }
 }
+@media (min-width: 1560px) and (min-height: 700px) {
+  .mug { left: calc((var(--margin) - min(var(--margin) - 48px, 42dvh, 380px)) / 2); width: min(var(--margin) - 48px, 42dvh, 380px) }
+}
+.mug:hover img, .mug:focus-visible img { filter: brightness(1.25) }
+#caffeine { width: fit-content; max-width: calc(100% - 16px); padding: 0; border: 0; background: none; overflow: hidden }
+#caffeine::backdrop { background: #06080ff2 }
+#caffeine img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 32px); cursor: zoom-out }
+#caffeine .dismiss { position: absolute; top: 0; right: 0; border: 0; color: #f1e7d0 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
