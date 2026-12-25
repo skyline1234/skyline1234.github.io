@@ -43,7 +43,9 @@ updateSection()
 
 // The links also open the originals directly when the dialog API is unavailable.
 const dialog = document.querySelector('dialog')
-const figures = [...document.querySelectorAll('[data-caption]')]
+const researchFigures = [...document.querySelectorAll('[data-caption]')]
+const photos = [...document.querySelectorAll('#wank-gallery [data-season]')]
+let figures = researchFigures
 const image = dialog.querySelector('img')
 const caption = document.querySelector('#caption')
 const [closeButton, previous, next] = dialog.querySelectorAll('button')
@@ -54,13 +56,22 @@ function showFigure(position) {
   const figure = figures[index]
   image.src = figure.href
   image.alt = figure.querySelector('img')?.alt || 'O VIII emission map'
-  caption.textContent = figure.dataset.caption
+  if (figure.dataset.season) {
+    const details = figure.closest('figure')
+    const source = details.querySelector('figcaption a').cloneNode()
+    source.removeAttribute('aria-label')
+    source.textContent = 'Foto-Webcam.eu ↗'
+    caption.replaceChildren(figure.dataset.season + ' · ' + details.querySelector('time').textContent + ' · ' + (index + 1) + ' / ' + figures.length + ' · ', source)
+  } else {
+    caption.textContent = figure.dataset.caption
+  }
 }
 
 document.querySelectorAll('.projects a[href^="assets/"]').forEach(link => {
   link.addEventListener('click', event => {
     if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return
     event.preventDefault()
+    figures = link.dataset.season ? photos : researchFigures
     showFigure(figures.findIndex(figure => figure.href === link.href))
     dialog.showModal()
   })
