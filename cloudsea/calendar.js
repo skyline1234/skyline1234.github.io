@@ -28,7 +28,7 @@ function renderCalendar() {
     falseAlarm: t('预测有云海，实际未出现','Predicted a cloud sea but none occurred'),
     miss: t('预测无云海，实际出现','Predicted no cloud sea but one occurred'),
     pending: t('等待观测结束或照片识别完成','Awaiting observations or image analysis'),
-    inconclusive: t('现有记录不足以判断预报是否正确','Insufficient evidence to verify this forecast'),
+    inconclusive: t('全天没有可判断的照片','No usable photos for this day'),
     empty: t('当天没有预测记录','No forecast for this day')
   }
   const official = t('正式预报','Issued forecasts')
@@ -115,8 +115,8 @@ function renderCalendar() {
     return span
   }))
   el('rules').textContent = t(
-    '黄色表示实际有云海，灰色表示实际无云海。✓ 表示预测正确，× 表示预测错误。仅强烈推荐算预测有云海，其余均算预测无云海。待验证、无法验证和无预测的日期不计入准确率。',
-    'Yellow means a cloud sea occurred, grey means none. ✓ marks a correct forecast and × an error. Only a strong recommendation predicts a cloud sea. Days without a forecast or verified observation are excluded.'
+    '黄色表示实际有云海，灰色表示实际无云海。✓ 表示预测正确，× 表示预测错误。仅强烈推荐算预测有云海，其余均算预测无云海。每半小时采样一次，连续 3 张出现云海才算有云海。观测结束后，只要有一张可判断的照片，未达到这个标准就算无云海。全天没有可判断的照片才标为无法验证。准确率只统计已验证的预报。',
+    'Yellow means a cloud sea occurred, grey means none. ✓ marks a correct forecast and × an error. Only a strong recommendation predicts a cloud sea. A cloud sea must appear in three consecutive half-hour samples. Once observations are complete, any day with at least one usable photo but no such sequence counts as no cloud sea. Only days with no usable photos are inconclusive. Accuracy includes verified forecasts only.'
   )
   if(year===2026) el('rules').textContent += t(
     ' 1 月 1 日至 12 月 21 日为历史回测，12 月 23 日起为正式预报。',
