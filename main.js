@@ -182,7 +182,11 @@ function showOutlook() {
   const tomorrow = following.toISOString().slice(0, 10)
   const date = (day, month) => new Date(day).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month })
   const words = day => levels[day] === 2 ? 'strongly recommended' : 'not recommended'
-  if (today in levels) document.querySelector('.today').textContent = date(today, 'short') + ': ' + words(today)
+  // The tile shows the newest forecast. From 18:00 that is the one for tomorrow.
+  const cloud = document.querySelector('.tiles .cloud'), current = forecast.day >= today
+  cloud.classList.toggle('unknown', !current)
+  cloud.style.setProperty('--score', current ? forecast.score : 0)
+  cloud.querySelector('.today').textContent = current ? date(forecast.day, 'short') + ': ' + words(forecast.day) : 'no forecast today'
   const outlook = document.querySelector('.outlook')
   outlook.replaceChildren(...[['Today', today], ['Tomorrow', tomorrow]].map(([name, day]) => {
     const row = document.createElement('div')
@@ -203,6 +207,15 @@ function showOutlook() {
 }
 showOutlook()
 document.addEventListener('visibilitychange', showOutlook)
+
+// While the mouse rests on the CloudSea tile, the summit stands as high as it can. The words say that this is not the forecast.
+{
+  const cloud = document.querySelector('.tiles .cloud'), line = cloud.querySelector('.today')
+  cloud.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') line.textContent = 'on a perfect day'
+  })
+  cloud.addEventListener('pointerleave', showOutlook)
+}
 
 // Visible light and X-rays: drag anywhere on a disc, or use the arrow keys.
 document.querySelectorAll('.compare').forEach(compare => {
@@ -248,7 +261,7 @@ function enterSheet(sheet) {
   if (sheet === sheetUnderMouse) return
   sheetUnderMouse = sheet
   clearTimeout(entering)
-  if (sheet) entering = setTimeout(() => sheet.classList.toggle('lit'), 70)
+  if (sheet && !sheet.matches('.tiles .cloud')) entering = setTimeout(() => sheet.classList.toggle('lit'), 70)
 }
 addEventListener('pointermove', event => {
   if (event.pointerType === 'touch' || (event.clientX === pointer.x && event.clientY === pointer.y)) return
@@ -292,7 +305,11 @@ root.addEventListener('pointerleave', () => {
     '.tiles [href="#research"]': tile => { const d = drawn(tile, tile.querySelector('img')); return { bottom: linear(v => d.x + d.w * (.0571 + v * .0982), [-24, 24], 1, 3, [0, 9]).map(([x, major, label]) => [x, major, label && 2017 + +label]) } },
     // Both globes are equal-area maps.
     '.tiles .travels': tile => { const d = drawn(tile, tile.querySelector('img')); return { left: latitudes(d.y + d.h * .5, d.h * .476, a => Math.SQRT2 * Math.sin(a / 2), [-60, 0, 60]) } },
-    '.tiles .cloud': tile => ({ bottomUnit: ['azimuth', tile.offsetWidth / 2], leftUnit: ['altitude', tile.offsetHeight / 2] }),
+    // The summit stands above the fog by the score of the forecast, on the scale of the drawing.
+    '.tiles .cloud': tile => {
+      const scale = tile.querySelector('.fog + .scale'), zero = scale.offsetTop + scale.offsetHeight + 1
+      return { left: linear(v => zero - scale.offsetHeight * v, [0, 1], .1, .5, [0, 1]), leftUnit: ['score', zero - scale.offsetHeight * .25] }
+    },
     '.tiles [href^="mailto"]': tile => ({ bottomUnit: ['time', tile.offsetWidth / 2] }),
     '.tiles [href="#stars"]': tile => ({ bottomUnit: ['stellar mass density', tile.offsetWidth / 2], leftUnit: ['X-ray brightness', tile.offsetHeight / 2] })
   }

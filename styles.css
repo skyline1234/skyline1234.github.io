@@ -24,8 +24,8 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance }
 .scanned, .scanned * { -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent }
 .scanned a { text-decoration-color: var(--link) }
 .scanned ::selection { background: #b0603a55 }
-.probe, .probe * { transition: none !important }
-.plate, .orbits { filter: blur(.2px) saturate(.74) }
+.probe, .probe :not(.peak) { transition: none !important }
+.orbits { filter: blur(.2px) saturate(.74) }
 a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px }
 :focus-visible { outline: 2px solid #b0603a; outline-offset: 3px }
 
@@ -116,7 +116,11 @@ a.tile:hover { translate: 0 -3px }
   .sky > p { margin-top: 9px; font-size: 19px }
   a.papers b { font-size: 31px }
   a.small { padding: 18px 26px 18px }
-  a.cloud { padding: 24px 26px 18px }
+}
+@media (min-width: 1081px) and (max-width: 1290px) {
+  a.cloud { padding: 0 19px 19px }
+  a.cloud h2 { font-size: 25px }
+  a.cloud p { font-size: 15.5px }
 }
 .travels img { height: 88% }
 .waves { width: 100%; margin-top: 16px }
@@ -134,12 +138,25 @@ a.tile:hover { translate: 0 -3px }
 .disc input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none }
 .disc:has(:focus-visible) { outline: 2px solid #b0603a; outline-offset: 8px }
 
-.cloud { grid-area: 5 / 2 / 7 / 3; padding: 28px 28px 22px; display: flex; flex-direction: column; text-align: center }
-.plate { flex: 1; height: 0; min-height: 90px; width: 100%; outline: 1px solid var(--ink); overflow: hidden }
-.air { transition: transform 1.4s cubic-bezier(.4, 0, .2, 1); transition-delay: calc((6 - var(--i)) * 50ms) }
-.cloud:hover .air, .cloud:focus-visible .air { transform: translateY(calc(40px + (6 - var(--i)) * 5px)) }
-.cloud h2 { margin-top: 9px; font-size: 29px; line-height: 1.05 }
-.cloud p { font-size: 18px; line-height: 1.2 }
+/* CloudSea: the drawing is the forecast. The fog stays where it is and the summit rises out of it by the score of the model,
+   from 0 at the surface of the fog to 1 at the top of the tile. main.js sets --score and the axis has the same scale.
+   When the mouse enters, the summit slowly rises as far as it can, and then sinks back to the forecast. This small movement
+   also runs when the visitor's system asks for reduced motion. */
+/* The scale is at most 160px high, because the drawing of the rock ends there. */
+.cloud { --line: 116px; --at: 63%; grid-area: 5 / 2 / 7 / 3; padding: 0 26px 19px; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none }
+.cloud h2 { font-size: 27px; line-height: 1.06 }
+.cloud p { font-size: 17px; line-height: 1.2; margin-top: 5px }
+.view { position: absolute; z-index: -1; inset: 1px; overflow: hidden }
+.view img { position: absolute; left: calc(var(--at) - 400px); max-width: none }
+.air { position: absolute; inset: 0 0 calc(var(--line) - 18px); mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 35px) no-repeat, url(assets/plates/above.webp) calc(var(--at) + 3.2px) 100% / 640px 36px no-repeat }
+.scale { position: absolute; inset: max(20px, 100% - 160px - var(--line)) 0 var(--line) }
+.air .scale { top: max(20px, 100% - 178px); bottom: 18px }
+.peak { height: 100%; transform: translateY(calc((1 - var(--score, 0)) * 100%)); transition: transform 2.2s cubic-bezier(.4, 0, .3, 1) }
+.peak img { top: 0 }
+.peak i { position: absolute; left: var(--at); top: -4.5px; width: 6px; height: 6px; translate: -50% 0; border-radius: 50%; background: #e3b85f }
+.unknown .peak i { opacity: 0 }
+.fog { bottom: calc(var(--line) - 132px) }
+@media (hover: hover) { .cloud:hover .peak { transform: none; transition-duration: 3.2s } }
 
 .small { contain: size; padding: 22px 26px 21px; display: flex; flex-direction: row-reverse; align-items: flex-end; justify-content: space-between; gap: 8px }
 .small img { height: 100%; width: auto; max-width: 62%; object-fit: contain; object-position: 100% 50% }
@@ -259,7 +276,7 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
   .skills h2 { align-self: end }
   .skills dl { align-self: start }
   .sky { gap: 14px }
-  .cloud { min-height: 330px }
+  .cloud { min-height: 360px }
   .travels { order: 1; grid-column: 1 / -1 }
   .small { height: 128px }
   .sheet { padding: 40px }
@@ -361,5 +378,5 @@ html:not(.christmas) :is(.garland, .snow, .snowcap) { display: none }
   html { scroll-behavior: auto }
   .orbit, .float, .garland * { animation: none }
   .garland .glow { opacity: .55 }
-  *, ::before, ::after { transition: none !important }
+  :not(.peak), ::before, ::after { transition: none !important }
 }
