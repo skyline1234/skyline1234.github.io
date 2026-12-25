@@ -8,18 +8,18 @@
   --ink: #14131a;
   --soft: #4a4238;
   --link: #7d3a1b;
-  --gap: 14px;
+  --gap: 24px;
 }
 * { box-sizing: border-box; min-width: 0 }
 html { scroll-behavior: smooth; scroll-padding-top: 20px; background: #050609 }
 body { margin: 0; color: var(--ink); font: 19px/1.42 "Gill", "Gillius", Calibri, sans-serif; letter-spacing: .03em; word-spacing: -.05em; -webkit-text-stroke: .018em; overflow-x: clip }
 .night { position: fixed; inset: 0; z-index: -1; background: #050609 url(assets/plates/night.webp) center / cover }
+.shooting-star { position: absolute; height: 1px; transform-origin: 0 50%; border-radius: 1px; background: linear-gradient(90deg, transparent, #cfdcf055 45%, #fffaf0) }
 .icons { position: absolute; width: 0; height: 0 }
 img, svg { display: block }
 h1, h2, h3, p, dl, dd, figure { margin: 0 }
 h1, h2, h3 { font-weight: 400; text-wrap: balance }
-/* Text and drawings look like a small scan of a printed page. main.js redraws the text of each sheet on canvases with few
-   pixels: .scan holds the dark ink and .scan.light the light ink for the star chart. The real text stays in place, unseen. */
+/* Text and drawings carry a trace of old print. main.js redraws the text of each sheet on canvases with uneven ink: .scan holds the dark ink and .scan.light the light ink for the star chart. The real text stays in place, unseen. */
 .scan { position: absolute; z-index: 1; pointer-events: none; transition: opacity .7s }
 :is(.intro:not(.lit), .lit:not(.intro)) .scan:not(.light), :is(.intro.lit, .tile:not(.lit):not(.intro)) .scan.light { opacity: 0 }
 .lit .scan { transition-duration: .3s }
@@ -27,7 +27,7 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance }
 .scanned a { text-decoration-color: var(--link) }
 .scanned ::selection { background: #b0603a55 }
 .probe, .probe * { transition: none !important }
-.plate, .orbits { filter: blur(.45px) }
+.plate, .orbits { filter: blur(.2px) saturate(.74) }
 a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px }
 :focus-visible { outline: 2px solid #b0603a; outline-offset: 3px }
 
@@ -44,23 +44,25 @@ a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness:
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(#fff6e02e, #fff6e02e), #f1e6c9 url(assets/plates/cream.webp) var(--at, 0 0) / 512px;
-  box-shadow: inset 0 0 22px #8a623026;
+  background: #fcf8ef url(assets/plates/cream.webp) var(--at, 0 0) / 700px;
+  box-shadow: inset 0 0 var(--fade, 30px) #c4852f73, inset 0 0 12px #a8692a4d;
   transition: opacity .9s ease-out;
 }
-/* Turquoise printing ink that took unevenly on the paper */
+/* The same paper with a wash of slate blue */
 .printed { fill: url(#blue) }
-.blue::before { background: linear-gradient(#bef8ec2e, #bef8ec2e), #9fd3ca url(assets/plates/blue.webp) var(--at, 0 0) / 512px; box-shadow: inset 0 0 22px #1d5a5a26 }
-.blue { --soft: #1a2624; --link: #4a1804 }
+.blue::before { background: #bccbd5 url(assets/plates/blue.webp) var(--at, 0 0) / 700px; box-shadow: inset 0 0 34px #46586840, inset 0 0 11px #46586838 }
+.blue { --soft: #1c232b; --link: #521a18 }
 .tile.blue :is(img, .plate, .orbits) { mix-blend-mode: normal }
-/* Sheets let a quarter of the sky through. Under the cursor they turn into star charts: the paper clears and
-   the ink turns light. The name does the opposite. main.js sets .lit, also while scrolling. */
-.tile:not(.blue) { --soft: #2c251e; --link: #58210a }
+/* Sheets let a little of the sky through and look as bright as the paper of that plate. When the mouse enters, they
+   turn into star charts: the paper clears and the ink turns light. The next visit turns them back. The name starts the other
+   way round. main.js sets .lit. */
+.tile:not(.blue) { --soft: #38322d; --link: #6e2a26 }
 .tile { transition: color .7s, translate .25s }
-.tile::before { opacity: .75 }
-.tile::after, .tile > img, .tile .orbits, .tile .waves { transition: filter .7s }
-html :is(.intro:not(.lit), .lit:not(.intro)) { --ink: #f3ead2; --soft: #d8cdb4; --link: #f0b98a }
+.tile::before { opacity: .9; clip-path: var(--cut, none) }
+.tile::after, .tile > img, .tile .orbits, .tile .waves { transition: filter .7s, opacity .7s }
+html :is(.intro:not(.lit), .lit:not(.intro)) { --ink: #f3ead2; --soft: #d8cdb4; --link: #dcc391 }
 :is(.intro:not(.lit), .lit:not(.intro))::before { opacity: .07 }
+:is(.intro:not(.lit), .lit:not(.intro))::after { opacity: .82 }
 :is(.intro:not(.lit), .lit:not(.intro))::after, :is(.intro:not(.lit), .lit:not(.intro)) > img, :is(.intro:not(.lit), .lit:not(.intro)) .waves { filter: invert(1) hue-rotate(180deg) brightness(1.5) saturate(.8) }
 :is(.intro:not(.lit), .lit:not(.intro)) > img, :is(.intro:not(.lit), .lit:not(.intro)) .orbits { mix-blend-mode: normal }
 :is(.intro:not(.lit), .lit:not(.intro)) > img:is([src*="maps"], [src*="venus"]) { filter: none }
@@ -70,10 +72,9 @@ html :is(.intro:not(.lit), .lit:not(.intro)) { --ink: #f3ead2; --soft: #d8cdb4; 
   content: "";
   position: absolute;
   inset: 6px;
-  border: 14px solid transparent;
-  border-image: url(assets/plates/frame.webp) 42 / 14px round;
   pointer-events: none;
 }
+.framed::after { background: var(--frame) 0 0 / 100% 100% }
 .tile:nth-child(3n) { --at: -310px -140px }
 .tile:nth-child(3n+1) { --at: -620px -480px }
 .tile:nth-child(4n) { --at: -120px -700px }
@@ -87,7 +88,7 @@ html :is(.intro:not(.lit), .lit:not(.intro)) { --ink: #f3ead2; --soft: #d8cdb4; 
   gap: var(--gap);
   width: min(1180px, 100% - 40px);
   margin: 0 auto;
-  padding: max(24px, (100svh - 1042px) / 2) 0 24px;
+  padding: max(24px, (100svh - 1112px) / 2) 0 24px;
 }
 a.tile { text-decoration: none }
 a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
@@ -150,10 +151,12 @@ a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
 .wide { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 4px }
 .wide img { flex: 1; min-height: 0; width: 100%; max-width: none; object-position: 50% 50% }
 .papers .name { flex: 0 1 116px; font-size: 17px; line-height: 1.08 }
-.papers b { display: block; font-weight: 400; font-size: 40px; line-height: .95; margin-bottom: 4px }
+.papers b { display: block; font-weight: 400; font-size: 36px; line-height: .95; margin-bottom: 1px }
 
 /* Sheets below the first screen */
 .sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); width: min(1180px, 100% - 40px); margin: 90px auto 0 }
+:is(.intro, .sheet) { --fade: 72px }
+:is(.skills, .sky, .cloud) { --fade: 46px }
 .sheet { grid-column: 1 / -1; padding: 52px 56px }
 .half { grid-column: auto }
 .sheet h2 { font-size: 40px; line-height: 1.08; margin-bottom: 16px }
@@ -193,7 +196,7 @@ a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
 .bands p { flex: 1 0 100%; }
 .bands button, .viewer button, .dismiss { font: inherit; font-size: 17px; color: inherit; min-height: 40px; padding: 4px 14px; border: 1px solid var(--ink); background: none; cursor: pointer }
 .bands button:hover { background: color-mix(in srgb, var(--ink) 9%, transparent) }
-.bands button[aria-pressed="true"] { background: #1b2c48; color: #f3ead2 }
+.bands button[aria-pressed="true"] { background: #2b3a50; color: #f6f0e2 }
 
 .timeline-item { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 28px; padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent) }
 .timeline-item:last-child, .publication:last-child { padding-bottom: 0 }
@@ -208,10 +211,10 @@ a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
 .publication strong { font-weight: 400; color: var(--ink) }
 
 footer { padding: 42px 20px; text-align: center; color: #d8cdb4; font-size: 17px }
-.up { position: fixed; right: 20px; bottom: 20px; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--ink); border-radius: 50%; background: #f1e7d0; color: var(--ink); text-decoration: none; font-size: 22px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s }
+.up { position: fixed; right: 20px; bottom: 20px; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--ink); border-radius: 50%; background: #faf5e9; color: var(--ink); text-decoration: none; font-size: 22px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s }
 .scrolled .up { opacity: 1; visibility: visible }
 
-dialog { width: min(1240px, 100% - 24px); max-height: calc(100dvh - 24px); padding: 20px; border: 1px solid var(--ink); background: #f1e7d0; color: var(--ink) }
+dialog { width: min(1240px, 100% - 24px); max-height: calc(100dvh - 24px); padding: 20px; border: 1px solid var(--ink); background: #faf5e9; color: var(--ink) }
 dialog::backdrop { background: #050609e0 }
 dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contain }
 .dismiss { display: block; margin: 0 0 12px auto; width: 44px; height: 44px; padding: 9px }
@@ -239,7 +242,7 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
   .seasons { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (max-width: 640px) {
-  :root { --gap: 10px }
+  :root { --gap: 16px }
   .tiles, .sheets { width: calc(100% - 20px) }
   .tiles { padding-top: 10px }
   .sheets { margin-top: 40px }
@@ -269,7 +272,7 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
 }
 /* A coffee floats at the bottom of the window. It goes down as the page scrolls, and a click refills it. */
 .mug { position: fixed; z-index: 2; right: 12px; bottom: 14px; width: 62px; color: #e9dcc0; text-align: center; text-decoration: none }
-.mug svg { width: 100%; overflow: visible; filter: blur(.5px) drop-shadow(0 3px 5px #0008) }
+.mug svg { width: 100%; overflow: visible; filter: blur(.2px) saturate(.76) drop-shadow(0 3px 5px #0008) }
 .float { display: block; animation: float 3.6s ease-in-out infinite alternate }
 @keyframes float { from { translate: 0 2px } to { translate: 0 -6px } }
 .label { display: none; margin-top: 8px; font-size: 16px; line-height: 1.2; text-wrap: balance }
