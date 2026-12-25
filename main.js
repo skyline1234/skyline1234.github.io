@@ -1,7 +1,12 @@
 const root = document.documentElement
 document.getElementById('year').textContent = new Date().getFullYear()
 
-const markScroll = () => root.classList.toggle('scrolled', scrollY > innerHeight * .8)
+const mug = document.querySelector('.mug')
+const markScroll = () => {
+  root.classList.toggle('scrolled', scrollY > innerHeight * .8)
+  // The coffee is finished at the end of the page.
+  mug.style.setProperty('--drunk', Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)).toFixed(3))
+}
 addEventListener('scroll', markScroll, { passive: true })
 markScroll()
 
