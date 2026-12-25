@@ -18,7 +18,8 @@ function renderCalendar() {
     clear: t('无云海 · 正确','No cloud sea · Correct'),
     falseAlarm: t('无云海 · 误报','No cloud sea · False alarm'),
     miss: t('有云海 · 漏报','Cloud sea · Miss'),
-    pending: t('待验证','Unverified'),
+    pending: t('待验证','Pending'),
+    inconclusive: t('无法验证','Inconclusive'),
     empty: t('无预测','No forecast')
   }
   const descriptions = {
@@ -26,7 +27,8 @@ function renderCalendar() {
     clear: t('预测无云海，实际未出现','Predicted no cloud sea and none occurred'),
     falseAlarm: t('预测有云海，实际未出现','Predicted a cloud sea but none occurred'),
     miss: t('预测无云海，实际出现','Predicted no cloud sea but one occurred'),
-    pending: t('观测未确认','No verified observation yet'),
+    pending: t('等待观测结束或照片识别完成','Awaiting observations or image analysis'),
+    inconclusive: t('现有记录不足以判断预报是否正确','Insufficient evidence to verify this forecast'),
     empty: t('当天没有预测记录','No forecast for this day')
   }
   const official = t('正式预报','Issued forecasts')
@@ -37,7 +39,7 @@ function renderCalendar() {
   for (const [source,records] of [[official,live],[replay,backtest]]) {
     const results = Object.entries(records).filter(([date])=>date.startsWith(String(year)))
     if (!results.length) continue
-    const verified = results.filter(([,kind])=>kind!=='pending')
+    const verified = results.filter(([,kind])=>['hit','clear','miss','falseAlarm'].includes(kind))
     const correct = verified.filter(([,kind])=>kind==='hit'||kind==='clear').length
     const n = verified.length
     const summary = n ? t(`正确 ${correct} / ${n} 天`,`${correct} / ${n} days correct`)+` (${(100*correct/n).toFixed(1)}%)` : t('暂无已验证记录','No verified days yet')
@@ -113,7 +115,7 @@ function renderCalendar() {
     return span
   }))
   el('rules').textContent = t(
-    '黄色表示实际有云海，灰色表示实际无云海。✓ 表示预测正确，× 表示预测错误。仅强烈推荐算预测有云海，其余均算预测无云海。待验证和无预测的日期不计入准确率。',
+    '黄色表示实际有云海，灰色表示实际无云海。✓ 表示预测正确，× 表示预测错误。仅强烈推荐算预测有云海，其余均算预测无云海。待验证、无法验证和无预测的日期不计入准确率。',
     'Yellow means a cloud sea occurred, grey means none. ✓ marks a correct forecast and × an error. Only a strong recommendation predicts a cloud sea. Days without a forecast or verified observation are excluded.'
   )
   if(year===2026) el('rules').textContent += t(

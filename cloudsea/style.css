@@ -115,7 +115,8 @@ footer { margin:34px 0; border-top:1px solid var(--line); padding-top:22px }
 [data-kind="clear"]::after { filter:brightness(0) invert(1) }
 [data-kind="miss"] { --tile:#fff2ba; box-shadow:inset 0 0 0 1px #edcf69 }
 [data-kind="falseAlarm"] { --tile:#e5e9ec }
-[data-kind="pending"] { --tile:white; box-shadow:inset 0 0 0 1px #98abb3 }
+[data-kind="pending"] { --tile:white; box-shadow:inset 0 0 0 1px #75909e; --mark:radial-gradient(circle,#567485 23%,transparent 27%) }
+[data-kind="inconclusive"] { --tile:repeating-linear-gradient(135deg,#d2dce1 0 2px,#f6f8f9 2px 5px) }
 [data-kind="empty"] { --tile:white; outline:1px dashed #c1cdd2; outline-offset:-1px }
 [data-kind] { position:relative }
 [data-kind]::after {
