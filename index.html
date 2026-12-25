@@ -1,95 +1,98 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Xueying Zheng, Ph.D. in Astrophysics. Explore my work on the X-ray sky, eROSITA survey maps and stellar X-ray emission.">
-  <title>Xueying Zheng | Astrophysics &amp; Scientific Computing</title>
-  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script>
-    try {
-      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
-    } catch {}
-  </script>
+  <meta name="description" content="Xueying Zheng: scientific computing and data science. Projects, publications and experience.">
+  <meta name="theme-color" content="#050609">
+  <title>Xueying Zheng</title>
+  <link rel="preload" href="assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=10">
   <script defer src="cloudsea/forecast.js"></script>
-  <script defer src="main.js?v=5"></script>
+  <script defer src="main.js?v=6"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   </svg>
-  <header>
-    <nav class="wrap" aria-label="Main">
-      <a class="brand" href="#about">Xueying Zheng</a>
-      <div id="navigation">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-      </div>
-      <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
-      <button class="menu" type="button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
-        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-    </nav>
-    <div class="progress" aria-hidden="true"></div>
-  </header>
+  <div class="night" aria-hidden="true"></div>
 
   <main>
-    <section id="about">
-      <img class="sky" src="assets/xray-sky.webp" width="1440" height="1440" alt="">
-      <div class="wrap intro">
-        <div class="bio">
-          <h1>Xueying Zheng</h1>
-          <p class="fields">Astrophysics <span>·</span> Scientific Computing <span>·</span> Data Science</p>
-          <p>I study the Milky Way in X-rays. Using data from the eROSITA all-sky survey, I measure how much of the faint X-ray background comes from hot gas and nearby stars.</p>
-          <p>I earned my Ph.D. in Astrophysics <em>summa cum laude</em> at LMU Munich. I conducted my doctoral research at the Max Planck Institute for Extraterrestrial Physics.</p>
-          <div class="contacts">
-            <a href="mailto:zhengxy9538@hotmail.com">Email</a>
-            <a href="https://github.com/skyline1234" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://scholar.google.com/scholar?q=Xueying+Zheng+eROSITA" target="_blank" rel="noopener">Google Scholar</a>
-            <a href="https://www.linkedin.com/in/xueyingzheng/" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
+    <div class="tiles" id="top">
+      <section class="tile intro">
+        <h1>Xueying Zheng</h1>
+        <p>I build software that makes sense of large, complex data.</p>
+        <div class="contacts">
+          <a href="mailto:zhengxy9538@hotmail.com">Email</a>
+          <a href="https://github.com/skyline1234" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://scholar.google.com/scholar?q=Xueying+Zheng+eROSITA" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/xueyingzheng/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-        <div class="portrait">
-          <img src="assets/xueying-zheng.webp" width="800" height="1000" alt="Xueying Zheng">
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <div class="content">
-      <section id="projects">
-        <div class="wrap">
-        <h2>Selected Projects</h2>
-        <div class="projects">
-          <article class="feature">
-            <a class="preview cloudsea" href="cloudsea/" aria-label="Open CloudSea forecast">
-              <img class="day" src="cloudsea/wank-20191228.jpg" loading="lazy" alt="View from Wank towards Zugspitze above a sea of clouds, 28 December 2019 · Foto-Webcam.eu">
-              <img class="day clear" src="cloudsea/wank-20231216.jpg" loading="lazy" alt="">
-              <img class="night" src="cloudsea/wank-night-clouds.jpg" loading="lazy" alt="Night view from Wank towards Zugspitze above a sea of clouds, 1 December 2026 · Foto-Webcam.eu">
-              <img class="night clear" src="cloudsea/wank-night-clear.jpg" loading="lazy" alt="">
-            </a>
-            <h3>CloudSea</h3>
-            <p>Will the peaks around Wank rise above a sea of clouds? I use weather forecasts and mountain observations to predict whether a continuous cloud layer will cover the valley for at least an hour.</p>
-            <dl class="outlook" hidden></dl>
-            <div class="links"><a href="cloudsea/">View the Wank forecast →</a></div>
-            <p class="credit">Photos: <a href="https://www.foto-webcam.eu/webcam/wank/" target="_blank" rel="noopener">Foto-Webcam.eu</a></p>
-          </article>
-          <div id="wank-gallery" role="region" aria-labelledby="gallery-title">
+      <section class="tile skills" id="skills">
+        <svg class="orbits" viewBox="0 0 240 240" aria-hidden="true" stroke="#1d2233"><circle cx="120" cy="120" r="106" fill="#c5d3d2" stroke-width=".9"/><circle cx="120" cy="120" r="103" fill="none" stroke-width=".4"/><circle cx="120" cy="120" r="82" fill="#dbdfd0" stroke-width=".9"/><circle cx="120" cy="120" r="79" fill="none" stroke-width=".4"/><circle cx="120" cy="120" r="58" fill="#e9d8a8" stroke-width=".9"/><circle cx="120" cy="120" r="55" fill="none" stroke-width=".4"/><circle cx="120" cy="120" r="34" fill="#efdfb4" stroke-width=".9"/><circle cx="120" cy="120" r="31" fill="none" stroke-width=".4"/><path d="M226.0 120.0L233.0 120.0M225.8 126.7L229.8 126.9M225.2 133.3L229.1 133.8M224.1 139.9L228.1 140.6M222.7 146.4L226.5 147.4M220.8 152.8L227.5 154.9M218.6 159.0L222.3 160.5M215.9 165.1L219.5 166.8M212.9 171.1L216.4 173.0M209.5 176.8L212.9 178.9M205.8 182.3L211.4 186.4M201.7 187.6L204.8 190.1M197.3 192.6L200.2 195.3M192.6 197.3L195.3 200.2M187.6 201.7L190.1 204.8M182.3 205.8L186.4 211.4M176.8 209.5L178.9 212.9M171.1 212.9L173.0 216.4M165.1 215.9L166.8 219.5M159.0 218.6L160.5 222.3M152.8 220.8L154.9 227.5M146.4 222.7L147.4 226.5M139.9 224.1L140.6 228.1M133.3 225.2L133.8 229.1M126.7 225.8L126.9 229.8M120.0 226.0L120.0 233.0M113.3 225.8L113.1 229.8M106.7 225.2L106.2 229.1M100.1 224.1L99.4 228.1M93.6 222.7L92.6 226.5M87.2 220.8L85.1 227.5M81.0 218.6L79.5 222.3M74.9 215.9L73.2 219.5M68.9 212.9L67.0 216.4M63.2 209.5L61.1 212.9M57.7 205.8L53.6 211.4M52.4 201.7L49.9 204.8M47.4 197.3L44.7 200.2M42.7 192.6L39.8 195.3M38.3 187.6L35.2 190.1M34.2 182.3L28.6 186.4M30.5 176.8L27.1 178.9M27.1 171.1L23.6 173.0M24.1 165.1L20.5 166.8M21.4 159.0L17.7 160.5M19.2 152.8L12.5 154.9M17.3 146.4L13.5 147.4M15.9 139.9L11.9 140.6M14.8 133.3L10.9 133.8M14.2 126.7L10.2 126.9M14.0 120.0L7.0 120.0M14.2 113.3L10.2 113.1M14.8 106.7L10.9 106.2M15.9 100.1L11.9 99.4M17.3 93.6L13.5 92.6M19.2 87.2L12.5 85.1M21.4 81.0L17.7 79.5M24.1 74.9L20.5 73.2M27.1 68.9L23.6 67.0M30.5 63.2L27.1 61.1M34.2 57.7L28.6 53.6M38.3 52.4L35.2 49.9M42.7 47.4L39.8 44.7M47.4 42.7L44.7 39.8M52.4 38.3L49.9 35.2M57.7 34.2L53.6 28.6M63.2 30.5L61.1 27.1M68.9 27.1L67.0 23.6M74.9 24.1L73.2 20.5M81.0 21.4L79.5 17.7M87.2 19.2L85.1 12.5M93.6 17.3L92.6 13.5M100.1 15.9L99.4 11.9M106.7 14.8L106.2 10.9M113.3 14.2L113.1 10.2M120.0 14.0L120.0 7.0M126.7 14.2L126.9 10.2M133.3 14.8L133.8 10.9M139.9 15.9L140.6 11.9M146.4 17.3L147.4 13.5M152.8 19.2L154.9 12.5M159.0 21.4L160.5 17.7M165.1 24.1L166.8 20.5M171.1 27.1L173.0 23.6M176.8 30.5L178.9 27.1M182.3 34.2L186.4 28.6M187.6 38.3L190.1 35.2M192.6 42.7L195.3 39.8M197.3 47.4L200.2 44.7M201.7 52.4L204.8 49.9M205.8 57.7L211.4 53.6M209.5 63.2L212.9 61.1M212.9 68.9L216.4 67.0M215.9 74.9L219.5 73.2M218.6 81.0L222.3 79.5M220.8 87.2L227.5 85.1M222.7 93.6L226.5 92.6M224.1 100.1L228.1 99.4M225.2 106.7L229.1 106.2M225.8 113.3L229.8 113.1" stroke-width=".6"/><path d="M4 120H236M120 4V236" stroke-width=".35"/><g class="orbit" style="--t:60s"><g transform="rotate(-50 120 120)"><path d="M120 120h34" stroke-width=".45"/><circle cx="154" cy="120" r="6" fill="#dfab4e" stroke-width=".9"/></g></g><g class="orbit" style="--t:100s"><g transform="rotate(43 120 120)"><path d="M120 120h58" stroke-width=".45"/><circle cx="178" cy="120" r="7.5" fill="#bd6640" stroke-width=".9"/></g></g><g class="orbit" style="--t:150s"><g transform="rotate(143 120 120)"><path d="M120 120h82" stroke-width=".45"/><circle cx="202" cy="120" r="9" fill="#7396ab" stroke-width=".9"/></g></g><g class="orbit" style="--t:210s"><g transform="rotate(-129 120 120)"><path d="M120 120h106" stroke-width=".45"/><circle cx="226" cy="120" r="10.5" fill="#22395a" stroke-width=".9"/></g></g><circle cx="120" cy="120" r="9" fill="#1d2233"/></svg>
+        <h2>Skills</h2>
+        <dl><dt style="--c:#dfab4e">Programming</dt><dd>Python, C/C++, Shell, IDL, SQL, MATLAB, LaTeX, JavaScript, Three.js, GLSL</dd><dt style="--c:#bd6640">Data analysis &amp; modelling</dt><dd>Large-scale data processing, statistics, image and signal processing, physical modelling, visualisation</dd><dt style="--c:#7396ab">Software &amp; workflows</dt><dd>Linux / Unix, Git, CMake, Docker, eSASS, CIAO, HEASoft, XSPEC, FITS</dd><dt style="--c:#22395a">Languages</dt><dd>Chinese (native), English (fluent), German (B1)</dd></dl>
+      </section>
+
+      <section class="tile sky">
+        <div class="lights compare">
+          <div class="disc">
+            <img src="assets/plates/visible.webp" width="960" height="960" alt="Drawing of half the sky in visible light: dots gather along the Milky Way">
+            <img class="xray" src="assets/plates/xray.webp" width="960" height="960" alt="The same half of the sky in X-rays, drawn as contour lines">
+            <input type="range" min="0" max="100" value="50" aria-label="Divider between visible light and X-rays">
+          </div>
+          <svg class="waves" viewBox="0 0 216 18" fill="none" aria-hidden="true"><path d="M0 9q7.75-13 15.5 0t15.5 0q7.75-13 15.5 0t15.5 0q7.75-13 15.5 0t15.5 0" stroke="#22395a" stroke-width="1.2"/><path d="M123 9q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0q1.29-13 2.58 0t2.58 0" stroke="#bd6640" stroke-width=".9"/></svg>
+          <p class="sides"><span>visible</span><span>X-ray</span></p>
+        </div>
+        <h2><a href="#xray-sky">The X-ray Sky</a></h2>
+        <p>One sky in two lights.<br>Drag to compare them.</p>
+      </section>
+
+      <a class="tile cloud" href="#cloudsea">
+        <svg class="plate" viewBox="0 0 232 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" stroke="#1d2233"><g fill="none" stroke-width=".45" opacity=".75"><circle cx="160" cy="46" r="20"/><circle cx="160" cy="46" r="25"/><circle cx="160" cy="46" r="30"/><circle cx="160" cy="46" r="35"/><circle cx="160" cy="46" r="40"/><circle cx="160" cy="46" r="45"/><circle cx="160" cy="46" r="50"/><circle cx="160" cy="46" r="55"/></g><circle cx="160" cy="46" r="14" fill="#dfab4e" stroke-width=".9"/><path d="M0 22.6L1.2 23.2L2.3 23.2L3.5 22L4.7 20.8L5.9 21.4L7 22.6L8.2 23.2L9.4 24.4L10.5 27.9L11.7 31.5L12.9 32.7L14.1 33.9L15.2 33.9L16.4 34.5L17.6 34.5L18.7 34.5L19.9 34.5L21.1 33.3L22.3 32.1L23.4 33.3L24.6 34.5L25.8 36.9L26.9 36.9L28.1 36.3L29.3 35.1L30.5 33.3L31.6 30.9L32.8 30.9L34 30.9L35.2 27.9L36.3 26.2L37.5 26.2L38.7 24.4L39.8 21.4L41 20.2L42.2 20.2L43.4 19L44.5 17.8L45.7 17.2L46.9 17.2L48 19L49.2 17.8L50.4 17.8L51.6 20.8L52.7 24.4L53.9 24.4L55.1 25L56.2 23.8L57.4 22L58.6 20.2L59.8 20.2L60.9 20.8L62.1 21.4L63.3 21.4L64.4 20.8L65.6 20.2L66.8 22L68 23.2L69.1 23.2L70.3 22.6L71.5 24.4L72.6 26.8L73.8 26.8L75 27.4L76.2 26.8L77.3 26.8L78.5 25.6L79.7 24.4L80.8 23.2L82 22L83.2 21.4L84.4 20.8L85.5 20.2L86.7 18.4L87.9 17.8L89.1 17.8L90.2 16.6L91.4 16L92.6 17.8L93.7 18.4L94.9 23.8L96.1 29.1L97.3 32.1L98.4 35.1L99.6 38.1L100.8 41.1L101.9 43.5L103.1 44.7L104.3 48.3L105.5 50.1L106.6 50.6L107.8 51.2L109 53L110.1 53.6L111.3 52.4L112.5 53L113.7 53.6L114.8 53.6L116 52.4L117.2 51.2L118.3 51.2L119.5 52.4L120.7 51.8L121.9 53L123 52.4L124.2 51.2L125.4 50.1L126.5 51.8L127.7 52.4L128.9 52.4L130.1 53.6L131.2 53L132.4 53L133.6 52.4L134.7 52.4L135.9 54.2L137.1 56L138.3 55.4L139.4 54.8L140.6 53.6L141.8 53L142.9 53L144.1 51.8L145.3 49.5L146.5 47.7L147.6 48.3L148.8 50.1L150 51.2L151.2 50.6L152.3 51.2L153.5 52.4L154.7 52.4L155.8 53.6L157 54.2L158.2 55.4L159.4 54.2L160.5 53L161.7 53L162.9 53L164 53.6L165.2 53.6L166.4 51.8L167.6 51.8L168.7 53L169.9 54.2L171.1 53.6L172.2 54.8L173.4 57.8L174.6 58.4L175.8 56.6L176.9 57.8L178.1 58.4L179.3 59.6L180.4 59.6L181.6 59.6L182.8 58.4L184 59.6L185.1 60.2L186.3 59.6L187.5 62L188.6 61.4L189.8 61.4L191 61.4L192.2 60.2L193.3 59L194.5 58.4L195.7 59.6L196.8 60.2L198 60.8L199.2 61.4L200.4 62L201.5 61.4L202.7 60.8L203.9 60.8L205.1 61.4L206.2 61.4L207.4 60.2L208.6 60.2L209.7 61.4L210.9 62L212.1 61.4L213.3 60.2L214.4 60.2L215.6 59.6L216.8 60.8L217.9 61.4L219.1 61.4L220.3 59.6L221.5 57.8L222.6 55.4L223.8 53.6L225 51.8L226.1 48.9L227.3 46.5L228.5 46.5L229.7 48.3L230.8 48.9L232 49.5V128H0Z" fill="#86a0ae" stroke-width="1"/><clipPath id="ridge"><path d="M0 22.6L1.2 23.2L2.3 23.2L3.5 22L4.7 20.8L5.9 21.4L7 22.6L8.2 23.2L9.4 24.4L10.5 27.9L11.7 31.5L12.9 32.7L14.1 33.9L15.2 33.9L16.4 34.5L17.6 34.5L18.7 34.5L19.9 34.5L21.1 33.3L22.3 32.1L23.4 33.3L24.6 34.5L25.8 36.9L26.9 36.9L28.1 36.3L29.3 35.1L30.5 33.3L31.6 30.9L32.8 30.9L34 30.9L35.2 27.9L36.3 26.2L37.5 26.2L38.7 24.4L39.8 21.4L41 20.2L42.2 20.2L43.4 19L44.5 17.8L45.7 17.2L46.9 17.2L48 19L49.2 17.8L50.4 17.8L51.6 20.8L52.7 24.4L53.9 24.4L55.1 25L56.2 23.8L57.4 22L58.6 20.2L59.8 20.2L60.9 20.8L62.1 21.4L63.3 21.4L64.4 20.8L65.6 20.2L66.8 22L68 23.2L69.1 23.2L70.3 22.6L71.5 24.4L72.6 26.8L73.8 26.8L75 27.4L76.2 26.8L77.3 26.8L78.5 25.6L79.7 24.4L80.8 23.2L82 22L83.2 21.4L84.4 20.8L85.5 20.2L86.7 18.4L87.9 17.8L89.1 17.8L90.2 16.6L91.4 16L92.6 17.8L93.7 18.4L94.9 23.8L96.1 29.1L97.3 32.1L98.4 35.1L99.6 38.1L100.8 41.1L101.9 43.5L103.1 44.7L104.3 48.3L105.5 50.1L106.6 50.6L107.8 51.2L109 53L110.1 53.6L111.3 52.4L112.5 53L113.7 53.6L114.8 53.6L116 52.4L117.2 51.2L118.3 51.2L119.5 52.4L120.7 51.8L121.9 53L123 52.4L124.2 51.2L125.4 50.1L126.5 51.8L127.7 52.4L128.9 52.4L130.1 53.6L131.2 53L132.4 53L133.6 52.4L134.7 52.4L135.9 54.2L137.1 56L138.3 55.4L139.4 54.8L140.6 53.6L141.8 53L142.9 53L144.1 51.8L145.3 49.5L146.5 47.7L147.6 48.3L148.8 50.1L150 51.2L151.2 50.6L152.3 51.2L153.5 52.4L154.7 52.4L155.8 53.6L157 54.2L158.2 55.4L159.4 54.2L160.5 53L161.7 53L162.9 53L164 53.6L165.2 53.6L166.4 51.8L167.6 51.8L168.7 53L169.9 54.2L171.1 53.6L172.2 54.8L173.4 57.8L174.6 58.4L175.8 56.6L176.9 57.8L178.1 58.4L179.3 59.6L180.4 59.6L181.6 59.6L182.8 58.4L184 59.6L185.1 60.2L186.3 59.6L187.5 62L188.6 61.4L189.8 61.4L191 61.4L192.2 60.2L193.3 59L194.5 58.4L195.7 59.6L196.8 60.2L198 60.8L199.2 61.4L200.4 62L201.5 61.4L202.7 60.8L203.9 60.8L205.1 61.4L206.2 61.4L207.4 60.2L208.6 60.2L209.7 61.4L210.9 62L212.1 61.4L213.3 60.2L214.4 60.2L215.6 59.6L216.8 60.8L217.9 61.4L219.1 61.4L220.3 59.6L221.5 57.8L222.6 55.4L223.8 53.6L225 51.8L226.1 48.9L227.3 46.5L228.5 46.5L229.7 48.3L230.8 48.9L232 49.5V128H0Z"/></clipPath><g clip-path="url(#ridge)" fill="none" stroke-width=".4" opacity=".7"><path d="M0 31.8L4 31.6L8 33.6L12 38.6L16 41.8L20 42.2L24 42.7L28 42.9L32 40L36 36L40 31.6L44 28.5L48 28.2L52 30.6L56 31.8L60 30.6L64 30.6L68 31.8L72 34L76 34.9L80 33L84 30.2L88 28L92 29.1L96 36.6L100 46.3L104 53.7L108 58L112 59.6L116 59.3L120 58.9L124 58.7L128 59.1L132 59.8L136 60.7L140 60.5L144 58.3L148 57.1L152 58.4L156 60L160 60.4L164 59.9L168 60.1L172 62L176 64L180 65.3L184 66.1L188 66.9L192 66.6L196 66.4L200 67.2L204 67.3L208 67.2L212 67.1L216 66.7L220 64.9L224 60.1L228 56.2L232 55.7"/><path d="M0 41L4 41.6L8 43.5L12 46.7L16 49.3L20 50.4L24 50.8L28 50.2L32 48.1L36 44.7L40 41.2L44 38.8L48 38.4L52 39.5L56 40.3L60 40.1L64 40.2L68 41.2L72 42.5L76 42.9L80 41.8L84 39.7L88 38.6L92 40.4L96 46.1L100 53.6L104 60L108 64.1L112 65.8L116 66.1L120 65.9L124 65.8L128 66.1L132 66.7L136 67.1L140 66.7L144 65.6L148 64.9L152 65.4L156 66.4L160 66.9L164 66.9L168 67.4L172 68.7L176 70.3L180 71.5L184 72.3L188 72.8L192 72.9L196 72.9L200 73.2L204 73.4L208 73.4L212 73.1L216 72.4L220 70.4L224 67.2L228 64.5L232 63.3"/><path d="M0 50.6L4 51.5L8 53.1L12 55.2L16 57.1L20 58.3L24 58.6L28 57.9L32 56.1L36 53.5L40 50.8L44 49L48 48.4L52 48.7L56 49.2L60 49.4L64 49.8L68 50.4L72 51.2L76 51.3L80 50.5L84 49.4L88 49.2L92 51.2L96 55.6L100 61.2L104 66.4L108 70.1L112 72L116 72.7L120 72.8L124 72.8L128 73.1L132 73.4L136 73.5L140 73.2L144 72.7L148 72.3L152 72.6L156 73.1L160 73.6L164 73.9L168 74.5L172 75.4L176 76.6L180 77.7L184 78.5L188 78.9L192 79.1L196 79.2L200 79.4L204 79.5L208 79.5L212 79.1L216 78.2L220 76.5L224 74.4L228 72.5L232 71.2"/><path d="M0 60.3L4 61.2L8 62.4L12 63.9L16 65.2L20 66.1L24 66.3L28 65.6L32 64.2L36 62.3L40 60.3L44 58.9L48 58.2L52 58.2L56 58.4L60 58.7L64 59.1L68 59.5L72 59.9L76 59.9L80 59.5L84 59.2L88 59.6L92 61.5L96 64.8L100 69.1L104 73.1L108 76.3L112 78.3L116 79.2L120 79.6L124 79.8L128 79.9L132 80.1L136 80.1L140 80L144 79.7L148 79.5L152 79.6L156 79.9L160 80.3L164 80.8L168 81.4L172 82.2L176 83.1L180 83.9L184 84.6L188 85L192 85.3L196 85.5L200 85.6L204 85.6L208 85.5L212 85L216 84.2L220 82.9L224 81.5L228 80.1L232 79.1"/><path d="M0 69.9L4 70.7L8 71.6L12 72.6L16 73.5L20 74L24 74.1L28 73.6L32 72.5L36 71.1L40 69.7L44 68.6L48 67.9L52 67.7L56 67.7L60 68L64 68.3L68 68.6L72 68.8L76 68.8L80 68.7L84 68.9L88 69.6L92 71.3L96 73.9L100 77.1L104 80.2L108 82.8L112 84.6L116 85.7L120 86.3L124 86.6L128 86.8L132 86.9L136 86.8L140 86.8L144 86.6L148 86.6L152 86.6L156 86.9L160 87.2L164 87.6L168 88.2L172 88.8L176 89.5L180 90.2L184 90.8L188 91.2L192 91.5L196 91.6L200 91.7L204 91.7L208 91.5L212 91.1L216 90.4L220 89.5L224 88.5L228 87.5L232 86.7"/><path d="M0 79.3L4 79.9L8 80.6L12 81.2L16 81.8L20 82.1L24 82.1L28 81.7L32 80.9L36 79.9L40 78.9L44 78L48 77.4L52 77.2L56 77.1L60 77.2L64 77.4L68 77.6L72 77.8L76 77.9L80 78.1L84 78.5L88 79.3L92 80.8L96 82.8L100 85.1L104 87.5L108 89.6L112 91.2L116 92.3L120 93L124 93.3L128 93.5L132 93.6L136 93.6L140 93.6L144 93.5L148 93.5L152 93.6L156 93.8L160 94.1L164 94.5L168 94.9L172 95.5L176 96L180 96.6L184 97L188 97.4L192 97.6L196 97.8L200 97.9L204 97.8L208 97.6L212 97.2L216 96.7L220 96L224 95.3L228 94.6L232 94"/><path d="M0 88.6L4 89L8 89.4L12 89.8L16 90.2L20 90.3L24 90.2L28 89.9L32 89.4L36 88.7L40 88L44 87.3L48 86.9L52 86.6L56 86.5L60 86.5L64 86.6L68 86.7L72 86.9L76 87.1L80 87.4L84 87.9L88 88.7L92 89.9L96 91.5L100 93.2L104 95L108 96.6L112 97.9L116 98.9L120 99.6L124 100L128 100.3L132 100.4L136 100.4L140 100.4L144 100.5L148 100.5L152 100.6L156 100.7L160 101L164 101.3L168 101.7L172 102.1L176 102.5L180 102.9L184 103.3L188 103.6L192 103.8L196 104L200 104L204 103.9L208 103.7L212 103.5L216 103.1L220 102.6L224 102.1L228 101.6L232 101.2"/><path d="M0 97.6L4 97.9L8 98.2L12 98.4L16 98.6L20 98.6L24 98.6L28 98.3L32 97.9L36 97.5L40 97L44 96.5L48 96.2L52 95.9L56 95.8L60 95.8L64 95.8L68 95.9L72 96.1L76 96.3L80 96.6L84 97.1L88 97.9L92 98.8L96 100L100 101.3L104 102.6L108 103.9L112 104.9L116 105.7L120 106.4L124 106.8L128 107L132 107.2L136 107.3L140 107.3L144 107.3L148 107.4L152 107.5L156 107.6L160 107.8L164 108.1L168 108.4L172 108.7L176 109L180 109.3L184 109.6L188 109.9L192 110L196 110.1L200 110.2L204 110.1L208 110L212 109.7L216 109.5L220 109.2L224 108.8L228 108.5L232 108.1"/><path d="M0 106.5L4 106.7L8 106.9L12 107L16 107.1L20 107.1L24 107L28 106.8L32 106.6L36 106.3L40 105.9L44 105.6L48 105.4L52 105.2L56 105.1L60 105L64 105L68 105.1L72 105.3L76 105.5L80 105.8L84 106.3L88 106.9L92 107.6L96 108.5L100 109.4L104 110.3L108 111.2L112 112L116 112.7L120 113.2L124 113.6L128 113.8L132 114L136 114.1L140 114.1L144 114.2L148 114.3L152 114.4L156 114.5L160 114.6L164 114.8L168 115L172 115.3L176 115.5L180 115.7L184 116L188 116.1L192 116.3L196 116.3L200 116.4L204 116.3L208 116.2L212 116.1L216 115.9L220 115.7L224 115.5L228 115.2L232 115"/><path d="M0 115.4L4 115.5L8 115.6L12 115.6L16 115.6L20 115.6L24 115.5L28 115.4L32 115.3L36 115.1L40 114.9L44 114.7L48 114.5L52 114.4L56 114.3L60 114.2L64 114.3L68 114.3L72 114.5L76 114.6L80 114.9L84 115.3L88 115.7L92 116.2L96 116.8L100 117.5L104 118.1L108 118.7L112 119.3L116 119.8L120 120.1L124 120.4L128 120.7L132 120.8L136 120.9L140 121L144 121.1L148 121.1L152 121.2L156 121.3L160 121.4L164 121.5L168 121.7L172 121.9L176 122L180 122.2L184 122.3L188 122.4L192 122.5L196 122.6L200 122.6L204 122.6L208 122.5L212 122.4L216 122.3L220 122.2L224 122L228 121.9L232 121.8"/><path d="M0 124.1L4 124.2L8 124.2L12 124.2L16 124.2L20 124.2L24 124.2L28 124.1L32 124L36 123.9L40 123.8L44 123.7L48 123.6L52 123.5L56 123.4L60 123.4L64 123.4L68 123.5L72 123.6L76 123.7L80 123.9L84 124.1L88 124.4L92 124.8L96 125.1L100 125.5L104 125.9L108 126.3L112 126.6L116 126.9L120 127.2L124 127.4L128 127.6L132 127.7L136 127.8L140 127.8L144 127.9L148 128L152 128L156 128.1L160 128.2L164 128.2L168 128.3L172 128.4L176 128.5L180 128.6L184 128.7L188 128.8L192 128.9L196 128.9L200 128.9L204 128.9L208 128.9L212 128.8L216 128.7L220 128.7L224 128.6L228 128.5L232 128.4"/><path d="M0 132.9L4 132.9L8 132.9L12 132.9L16 132.9L20 132.9L24 132.9L28 132.8L32 132.8L36 132.7L40 132.7L44 132.6L48 132.6L52 132.6L56 132.5L60 132.5L64 132.6L68 132.6L72 132.6L76 132.7L80 132.8L84 132.9L88 133.1L92 133.2L96 133.4L100 133.6L104 133.7L108 133.9L112 134.1L116 134.2L120 134.4L124 134.5L128 134.5L132 134.6L136 134.7L140 134.7L144 134.7L148 134.8L152 134.8L156 134.8L160 134.9L164 134.9L168 135L172 135L176 135.1L180 135.1L184 135.1L188 135.2L192 135.2L196 135.2L200 135.2L204 135.2L208 135.2L212 135.2L216 135.2L220 135.1L224 135.1L228 135.1L232 135"/><path d="M0 141.6L4 141.6L8 141.6L12 141.6L16 141.6L20 141.6L24 141.6L28 141.6L32 141.6L36 141.6L40 141.6L44 141.6L48 141.6L52 141.6L56 141.6L60 141.6L64 141.6L68 141.6L72 141.6L76 141.6L80 141.6L84 141.6L88 141.6L92 141.6L96 141.6L100 141.6L104 141.6L108 141.6L112 141.6L116 141.6L120 141.6L124 141.6L128 141.6L132 141.6L136 141.6L140 141.6L144 141.6L148 141.6L152 141.6L156 141.6L160 141.6L164 141.6L168 141.6L172 141.6L176 141.6L180 141.6L184 141.6L188 141.6L192 141.6L196 141.6L200 141.6L204 141.6L208 141.6L212 141.6L216 141.6L220 141.6L224 141.6L228 141.6L232 141.6"/></g><g class="air" style="--i:0"><path fill="#f3ead2" stroke-width=".7" d="M-16 67L-12 68.1L-8 69.1L-4 69.6L0 69.8L4 69.6L8 69.1L12 68.6L16 68.1L20 67.8L24 67.8L28 67.8L32 68L36 68L40 67.8L44 67.2L48 66.5L52 65.5L56 64.6L60 63.9L64 63.6L68 63.7L72 64.2L76 65.1L80 66.1L84 67L88 67.8L92 68.2L96 68.3L100 68.2L104 68L108 67.9L112 68L116 68.3L120 68.8L124 69.2L128 69.6L132 69.6L136 69.2L140 68.5L144 67.4L148 66.3L152 65.2L156 64.4L160 64L164 64.1L168 64.5L172 65L176 65.7L180 66.2L184 66.4L188 66.5L192 66.4L196 66.3L200 66.4L204 66.7L208 67.3L212 68.1L216 69L220 69.8L224 70.3L228 70.4L232 70L236 69.3L240 68.3L244 67.3L248 66.4V190H-16Z"/><path fill="none" stroke-width=".35" d="M-16 70.6L-12 71.6L-8 72.5L-4 73L0 73.2L4 73L8 72.6L12 72.1L16 71.6L20 71.4L24 71.3L28 71.4L32 71.5L36 71.5L40 71.3L44 70.8L48 70.1L52 69.2L56 68.4L60 67.8L64 67.5L68 67.6L72 68.1L76 68.9L80 69.8L84 70.6L88 71.3L92 71.7L96 71.8L100 71.7L104 71.5L108 71.5L112 71.5L116 71.8L120 72.2L124 72.6L128 72.9L132 73L136 72.6L140 71.9L144 71L148 69.9L152 69L156 68.3L160 67.9L164 67.9L168 68.3L172 68.8L176 69.4L180 69.8L184 70.1L188 70.1L192 70.1L196 70L200 70L204 70.3L208 70.9L212 71.6L216 72.4L220 73.1L224 73.6L228 73.7L232 73.4L236 72.7L240 71.8L244 70.8L248 70"/></g><g class="air" style="--i:1"><path fill="#e2e0cf" stroke-width=".7" d="M-16 78.3L-12 77.8L-8 77.3L-4 76.8L0 76.4L4 76.1L8 76L12 76.1L16 76.1L20 76.2L24 76.1L28 75.7L32 75.2L36 74.5L40 73.8L44 73.1L48 72.6L52 72.4L56 72.5L60 72.9L64 73.6L68 74.5L72 75.3L76 76.1L80 76.7L84 77.1L88 77.2L92 77.1L96 76.9L100 76.7L104 76.6L108 76.7L112 76.9L116 77.2L120 77.5L124 77.8L128 77.8L132 77.6L136 77.1L140 76.3L144 75.4L148 74.4L152 73.6L156 73L160 72.6L164 72.6L168 72.9L172 73.4L176 74L180 74.6L184 75L188 75.3L192 75.4L196 75.4L200 75.3L204 75.3L208 75.5L212 75.8L216 76.3L220 76.9L224 77.6L228 78.2L232 78.6L236 78.8L240 78.6L244 78.1L248 77.3V190H-16Z"/><path fill="none" stroke-width=".35" d="M-16 81.6L-12 81.2L-8 80.8L-4 80.3L0 79.9L4 79.7L8 79.6L12 79.6L16 79.7L20 79.7L24 79.6L28 79.3L32 78.9L36 78.2L40 77.6L44 76.9L48 76.5L52 76.3L56 76.4L60 76.8L64 77.4L68 78.2L72 79L76 79.7L80 80.2L84 80.5L88 80.6L92 80.6L96 80.4L100 80.2L104 80.1L108 80.2L112 80.4L116 80.7L120 81L124 81.2L128 81.2L132 81L136 80.5L140 79.8L144 79L148 78.1L152 77.4L156 76.8L160 76.5L164 76.5L168 76.8L172 77.2L176 77.8L180 78.3L184 78.7L188 79L192 79L196 79L200 79L204 79L208 79.1L212 79.3L216 79.8L220 80.4L224 81L228 81.6L232 81.9L236 82.1L240 81.9L244 81.4L248 80.7"/></g><g class="air" style="--i:2"><path fill="#cbd5cf" stroke-width=".7" d="M-16 84.4L-12 84.3L-8 84.3L-4 84.4L0 84.4L4 84.3L8 84.1L12 83.7L16 83.2L20 82.7L24 82.1L28 81.6L32 81.3L36 81.2L40 81.4L44 81.8L48 82.4L52 83.1L56 83.9L60 84.7L64 85.3L68 85.7L72 86L76 86L80 85.9L84 85.7L88 85.5L92 85.3L96 85.2L100 85.3L104 85.4L108 85.6L112 85.8L116 86L120 86L124 85.8L128 85.4L132 84.8L136 84.1L140 83.3L144 82.5L148 81.9L152 81.5L156 81.2L160 81.3L164 81.6L168 82L172 82.6L176 83.1L180 83.6L184 84L188 84.3L192 84.4L196 84.4L200 84.3L204 84.3L208 84.3L212 84.5L216 84.8L220 85.2L224 85.7L228 86.2L232 86.7L236 87L240 87.1L244 86.9L248 86.5V190H-16Z"/><path fill="none" stroke-width=".35" d="M-16 87.9L-12 87.9L-8 87.9L-4 88L0 88L4 87.9L8 87.7L12 87.4L16 86.9L20 86.4L24 85.9L28 85.5L32 85.2L36 85.1L40 85.3L44 85.6L48 86.2L52 86.8L56 87.6L60 88.2L64 88.8L68 89.2L72 89.4L76 89.4L80 89.3L84 89.1L88 88.9L92 88.8L96 88.7L100 88.8L104 88.9L108 89.1L112 89.3L116 89.4L120 89.4L124 89.2L128 88.9L132 88.4L136 87.7L140 87L144 86.3L148 85.7L152 85.3L156 85.1L160 85.2L164 85.4L168 85.8L172 86.3L176 86.8L180 87.3L184 87.6L188 87.9L192 88L196 88L200 87.9L204 87.9L208 87.9L212 88.1L216 88.3L220 88.7L224 89.2L228 89.7L232 90.1L236 90.3L240 90.4L244 90.2L248 89.9"/></g><g class="air" style="--i:3"><path fill="#afc3c5" stroke-width=".7" d="M-16 92.4L-12 92.2L-8 91.8L-4 91.4L0 90.9L4 90.6L8 90.3L12 90.1L16 90.2L20 90.4L24 90.8L28 91.4L32 92.1L36 92.7L40 93.4L44 94L48 94.4L52 94.7L56 94.8L60 94.7L64 94.5L68 94.3L72 94.1L76 93.9L80 93.8L84 93.7L88 93.8L92 93.9L96 94L100 94.2L104 94.2L108 94.2L112 94L116 93.6L120 93.1L124 92.5L128 91.9L132 91.3L136 90.7L140 90.3L144 90L148 89.9L152 90.1L156 90.4L160 90.8L164 91.3L168 91.9L172 92.4L176 92.8L180 93.1L184 93.2L188 93.3L192 93.3L196 93.2L200 93.2L204 93.2L208 93.3L212 93.5L216 93.8L220 94.1L224 94.5L228 94.9L232 95.2L236 95.3L240 95.3L244 95.1L248 94.8V190H-16Z"/><path fill="none" stroke-width=".35" d="M-16 96.1L-12 95.8L-8 95.5L-4 95.1L0 94.7L4 94.4L8 94.1L12 94L16 94L20 94.3L24 94.6L28 95.1L32 95.7L36 96.3L40 96.9L44 97.4L48 97.8L52 98.1L56 98.2L60 98.1L64 98L68 97.8L72 97.6L76 97.4L80 97.3L84 97.2L88 97.3L92 97.4L96 97.5L100 97.6L104 97.7L108 97.6L112 97.4L116 97.1L120 96.7L124 96.2L128 95.6L132 95L136 94.5L140 94.1L144 93.9L148 93.8L152 93.9L156 94.2L160 94.6L164 95.1L168 95.6L172 96L176 96.4L180 96.6L184 96.8L188 96.8L192 96.8L196 96.8L200 96.7L204 96.7L208 96.8L212 97L216 97.3L220 97.6L224 97.9L228 98.3L232 98.5L236 98.7L240 98.7L244 98.5L248 98.2"/></g><g class="air" style="--i:4"><path fill="#90abb6" stroke-width=".7" d="M-16 99L-12 99.1L-8 99.2L-4 99.5L0 100L4 100.5L8 101.1L12 101.7L16 102.3L20 102.7L24 103.1L28 103.4L32 103.5L36 103.4L40 103.3L44 103.1L48 102.8L52 102.6L56 102.4L60 102.2L64 102.2L68 102.2L72 102.2L76 102.3L80 102.4L84 102.4L88 102.4L92 102.3L96 102.1L100 101.8L104 101.4L108 100.9L112 100.3L116 99.8L120 99.4L124 99L128 98.8L132 98.7L136 98.7L140 99L144 99.3L148 99.8L152 100.2L156 100.7L160 101.2L164 101.6L168 101.9L172 102.1L176 102.2L180 102.2L184 102.1L188 102.1L192 102L196 102L200 102L204 102.2L208 102.4L212 102.6L216 102.9L220 103.2L224 103.4L228 103.6L232 103.6L236 103.5L240 103.3L244 102.9L248 102.4V190H-16Z"/><path fill="none" stroke-width=".35" d="M-16 102.9L-12 102.9L-8 103.1L-4 103.3L0 103.7L4 104.2L8 104.7L12 105.3L16 105.8L20 106.2L24 106.5L28 106.7L32 106.8L36 106.8L40 106.7L44 106.5L48 106.3L52 106.1L56 105.9L60 105.7L64 105.7L68 105.7L72 105.7L76 105.8L80 105.9L84 105.9L88 105.9L92 105.8L96 105.6L100 105.3L104 105L108 104.5L112 104.1L116 103.6L120 103.2L124 102.9L128 102.6L132 102.6L136 102.6L140 102.8L144 103.1L148 103.5L152 104L156 104.4L160 104.8L164 105.2L168 105.4L172 105.6L176 105.7L180 105.7L184 105.6L188 105.6L192 105.5L196 105.5L200 105.6L204 105.7L208 105.9L212 106.1L216 106.4L220 106.6L224 106.8L228 106.9L232 107L236 106.9L240 106.7L244 106.3L248 105.9"/></g><g class="air" style="--i:5"><path fill="#6b8ba1" stroke-width=".7" d="M-16 110.7L-12 111.2L-8 111.6L-4 111.9L0 112L4 112.1L8 112.1L12 111.9L16 111.7L20 111.5L24 111.2L28 111L32 110.8L36 110.6L40 110.6L44 110.5L48 110.5L52 110.6L56 110.6L60 110.7L64 110.7L68 110.6L72 110.5L76 110.2L80 109.9L84 109.6L88 109.2L92 108.7L96 108.3L100 108L104 107.7L108 107.5L112 107.5L116 107.5L120 107.7L124 108L128 108.4L132 108.8L136 109.3L140 109.7L144 110.1L148 110.5L152 110.7L156 110.9L160 111L164 111L168 111L172 110.9L176 110.8L180 110.7L184 110.7L188 110.7L192 110.8L196 111L200 111.2L204 111.4L208 111.6L212 111.7L216 111.9L220 111.9L224 111.8L228 111.7L232 111.4L236 111L240 110.5L244 110L248 109.5V190H-16Z"/><path fill="none" stroke-width=".35" d="M-16 114.2L-12 114.6L-8 115L-4 115.2L0 115.4L4 115.5L8 115.4L12 115.3L16 115.1L20 114.9L24 114.7L28 114.5L32 114.3L36 114.2L40 114.1L44 114.1L48 114.1L52 114.1L56 114.2L60 114.2L64 114.2L68 114.1L72 114L76 113.8L80 113.5L84 113.2L88 112.9L92 112.5L96 112.1L100 111.8L104 111.6L108 111.4L112 111.4L116 111.4L120 111.6L124 111.8L128 112.2L132 112.6L136 113L140 113.4L144 113.7L148 114L152 114.2L156 114.4L160 114.5L164 114.5L168 114.4L172 114.4L176 114.3L180 114.3L184 114.2L188 114.3L192 114.3L196 114.5L200 114.6L204 114.8L208 115L212 115.1L216 115.2L220 115.3L224 115.2L228 115.1L232 114.8L236 114.5L240 114.1L244 113.6L248 113.2"/></g><g class="air" style="--i:6"><path fill="#486b89" stroke-width=".7" d="M-16 120.3L-12 120L-8 119.8L-4 119.5L0 119.3L4 119.1L8 119L12 118.9L16 118.9L20 118.9L24 118.9L28 118.9L32 119L36 119L40 118.9L44 118.8L48 118.6L52 118.4L56 118.1L60 117.8L64 117.5L68 117.1L72 116.8L76 116.6L80 116.4L84 116.3L88 116.3L92 116.4L96 116.6L100 116.8L104 117.2L108 117.6L112 118L116 118.4L120 118.8L124 119.1L128 119.4L132 119.6L136 119.7L140 119.8L144 119.8L148 119.7L152 119.6L156 119.5L160 119.5L164 119.4L168 119.4L172 119.4L176 119.4L180 119.5L184 119.7L188 119.8L192 120L196 120.1L200 120.2L204 120.2L208 120.1L212 119.9L216 119.7L220 119.4L224 119L228 118.6L232 118.2L236 117.7L240 117.3L244 117L248 116.7V190H-16Z"/><path fill="none" stroke-width=".35" d="M-16 123.7L-12 123.4L-8 123.2L-4 123L0 122.8L4 122.7L8 122.5L12 122.5L16 122.4L20 122.4L24 122.5L28 122.5L32 122.5L36 122.5L40 122.5L44 122.4L48 122.2L52 122L56 121.8L60 121.5L64 121.2L68 120.9L72 120.7L76 120.4L80 120.3L84 120.2L88 120.2L92 120.3L96 120.4L100 120.7L104 121L108 121.3L112 121.7L116 122L120 122.3L124 122.6L128 122.9L132 123.1L136 123.2L140 123.2L144 123.2L148 123.2L152 123.1L156 123L160 122.9L164 122.9L168 122.9L172 122.9L176 122.9L180 123L184 123.1L188 123.3L192 123.4L196 123.5L200 123.6L204 123.6L208 123.5L212 123.4L216 123.2L220 122.9L224 122.6L228 122.2L232 121.8L236 121.5L240 121.1L244 120.8L248 120.5"/></g></svg>
+        <h2>CloudSea</h2>
+        <p class="today">Will the peaks rise above the clouds?</p>
+      </a>
+
+      <a class="tile small papers" href="#publications"><img src="assets/plates/orbits.webp" width="162" height="106" alt=""><span class="name"><b>23</b> papers, 4&nbsp;as first&nbsp;author</span></a>
+      <a class="tile small wide" href="mailto:zhengxy9538@hotmail.com"><img src="assets/plates/wave.webp" width="208" height="48" alt=""><span class="name">Say hello</span></a>
+      <a class="tile small wide" href="#seasons"><img src="assets/plates/seasons.webp" width="236" height="86" alt=""><span class="name">Four seasons</span></a>
+      <a class="tile small " href="#maps"><img src="assets/plates/maps.webp" width="104" height="104" alt=""><span class="name">X-ray maps</span></a>
+      <a class="tile small " href="#stars"><img src="assets/plates/stars.webp" width="146" height="102" alt=""><span class="name">Faint stars</span></a>
+      <a class="tile small wide" href="#research"><img src="assets/plates/years.webp" width="248" height="76" alt=""><span class="name">Experience</span></a>
+      <a class="tile small " href="#education"><img src="assets/plates/degrees.webp" width="144" height="91" alt=""><span class="name">Education</span></a>
+      <a class="tile small " href="#awards"><img src="assets/plates/venus.webp" width="102" height="102" alt=""><span class="name">Honours</span></a>
+    </div>
+
+    <div class="sheets">
+      <section class="tile sheet split" id="cloudsea">
+        <a class="preview photo" href="cloudsea/" aria-label="Open CloudSea forecast">
+          <img class="day" src="cloudsea/wank-20191228.jpg" loading="lazy" alt="View from Wank towards Zugspitze above a sea of clouds, 28 December 2019 · Foto-Webcam.eu">
+          <img class="day clear" src="cloudsea/wank-20231216.jpg" loading="lazy" alt="">
+          <img class="dark" src="cloudsea/wank-night-clouds.jpg" loading="lazy" alt="Night view from Wank towards Zugspitze above a sea of clouds, 1 December 2026 · Foto-Webcam.eu">
+          <img class="dark clear" src="cloudsea/wank-night-clear.jpg" loading="lazy" alt="">
+        </a>
+        <div>
+          <h2>CloudSea</h2>
+          <p>Will the peaks around Wank rise above a sea of clouds? I use weather forecasts and mountain observations to predict whether a continuous cloud layer will cover the valley for at least an hour.</p>
+          <dl class="outlook" hidden></dl>
+          <p class="links"><a href="cloudsea/">View the Wank forecast →</a></p>
+          <p class="credit">Photos: <a href="https://www.foto-webcam.eu/webcam/wank/" target="_blank" rel="noopener">Foto-Webcam.eu</a></p>
+        </div>
+      </section>
+
+      <section class="tile sheet" id="seasons">
+        <div id="wank-gallery" role="region" aria-labelledby="gallery-title">
             <div class="gallery-heading">
-              <h3 id="gallery-title">Four seasons at Wank</h3>
+              <h2 id="gallery-title">Four seasons at Wank</h2>
               <p class="credit">Bavarian Alps · Local time in Germany · <a href="https://www.foto-webcam.eu/webcam/wank/" target="_blank" rel="noopener">Foto-Webcam.eu</a></p>
             </div>
             <div class="seasons">
               <div>
-                <h4>Spring</h4>
+                <h3>Spring</h3>
                 <figure>
                   <a class="preview" href="assets/wank/202504270730.jpg" data-season="Spring" aria-label="Enlarge spring photograph, 27 April 2025 at 07:30">
                     <img src="assets/wank/202504270730.jpg" width="1200" height="675" loading="lazy" alt="Morning sunlight on snowy peaks above a river of cloud">
@@ -104,7 +107,7 @@
                 </figure>
               </div>
               <div>
-                <h4>Summer</h4>
+                <h3>Summer</h3>
                 <figure>
                   <a class="preview" href="assets/wank/202407071930.jpg" data-season="Summer" aria-label="Enlarge summer photograph, 07 July 2024 at 19:30">
                     <img src="assets/wank/202407071930.jpg" width="1200" height="675" loading="lazy" alt="Dark wooded slopes emerging from low clouds in evening light">
@@ -119,7 +122,7 @@
                 </figure>
               </div>
               <div>
-                <h4>Autumn</h4>
+                <h3>Autumn</h3>
                 <figure>
                   <a class="preview" href="assets/wank/202510141130.jpg" data-season="Autumn" aria-label="Enlarge autumn photograph, 14 October 2025 at 11:30">
                     <img src="assets/wank/202510141130.jpg" width="1200" height="675" loading="lazy" alt="A flat white cloud deck below a clear blue sky">
@@ -134,7 +137,7 @@
                 </figure>
               </div>
               <div>
-                <h4>Winter</h4>
+                <h3>Winter</h3>
                 <figure>
                   <a class="preview" href="assets/wank/202601051630.jpg" data-season="Winter" aria-label="Enlarge winter photograph, 05 January 2026 at 16:30">
                     <img src="assets/wank/202601051630.jpg" width="1200" height="675" loading="lazy" alt="Snowy peaks at dusk above blue-grey clouds">
@@ -150,19 +153,21 @@
               </div>
             </div>
           </div>
-          <article class="feature compare">
-            <div class="stage">
-              <div class="disc">
-                <img src="assets/sky/gaia.webp" width="900" height="900" loading="lazy" alt="Half of the sky in visible light from Gaia, with the band of the Milky Way across the middle">
-                <img class="xray" src="assets/sky/rgb.webp" width="900" height="900" loading="lazy" alt="The same half of the sky in X-rays from eROSITA, showing glowing hot gas">
-              </div>
-              <span class="side">Visible light</span>
-              <span class="side">X-rays</span>
-              <input type="range" min="0" max="100" value="50" aria-label="Divider between visible light and X-rays">
-            </div>
-            <h3><a href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener">The X-ray Sky</a></h3>
-            <p>Explore the sky in an interactive viewer that brings together X-ray observations from eROSITA and stellar data from Gaia.</p>
-            <div class="bands" role="group" aria-labelledby="bands-title">
+      </section>
+
+      <section class="tile sheet split" id="xray-sky">
+        <div class="compare">
+          <div class="disc">
+            <img src="assets/sky/gaia.webp" width="900" height="900" loading="lazy" alt="Half of the sky in visible light from Gaia, with the band of the Milky Way across the middle">
+            <img class="xray" src="assets/sky/rgb.webp" width="900" height="900" loading="lazy" alt="The same half of the sky in X-rays from eROSITA, showing glowing hot gas">
+            <input type="range" min="0" max="100" value="50" aria-label="Divider between visible light and X-rays">
+          </div>
+          <p class="sides"><span>visible light</span><span>X-rays</span></p>
+        </div>
+        <div>
+          <h2>The X-ray Sky</h2>
+          <p>Explore the sky in an interactive viewer that brings together X-ray observations from eROSITA and stellar data from Gaia.</p>
+          <div class="bands" role="group" aria-labelledby="bands-title">
               <p id="bands-title">X-ray energy in keV</p>
               <button type="button" data-map="assets/sky/rgb.webp" aria-pressed="true">Composite</button>
               <button type="button" data-map="assets/sky/0.2-0.25.webp" aria-pressed="false">0.2–0.25</button>
@@ -170,42 +175,39 @@
               <button type="button" data-map="assets/sky/0.5-0.6.webp" aria-pressed="false">0.5–0.6</button>
               <button type="button" data-map="assets/sky/0.6-0.7.webp" aria-pressed="false">0.6–0.7</button>
             </div>
-            <div class="links">
-              <a href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener">Explore the sky ↗</a>
-              <a href="https://github.com/skyline1234/xray-sky" target="_blank" rel="noopener">Source code ↗</a>
-            </div>
-            <p class="credit">X-rays: MPE/eROSITA_DE. Visible light: ESA/Gaia/DPAC, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA 3.0 IGO</a>, adapted.</p>
-          </article>
-          <article>
-            <a class="preview" href="assets/erosita.webp" data-caption="An eROSITA survey map in Galactic coordinates. The grid helps locate extended structures and individual X-ray sources.">
-              <img src="assets/erosita.webp" alt="X-ray survey map overlaid with a Galactic coordinate grid">
-              <svg><use href="#expand"/></svg>
-            </a>
-            <h3>eROSITA X-ray Maps</h3>
-            <p>I developed a method that adjusts the smoothing scale across the sky to reveal faint, extended gas while preserving compact sources.</p>
-            <div class="links">
-              <a href="assets/oxygen.webp" data-caption="O VIII emission in the first eROSITA all-sky survey. This narrow energy band traces hot gas in the Milky Way.">View oxygen map <svg><use href="#expand"/></svg></a>
-              <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...689A.328Z/abstract" target="_blank" rel="noopener">Paper ↗</a>
-            </div>
-          </article>
-          <article>
-            <a class="preview plot" href="assets/stellar-emission.webp" data-caption="X-ray surface brightness increases with stellar mass surface density. The red line shows the trend across the sample.">
-              <img src="assets/stellar-emission.webp" alt="X-ray surface brightness plotted against stellar mass surface density">
-              <svg><use href="#expand"/></svg>
-            </a>
-            <h3>Stellar X-ray Emission</h3>
-            <p>How much of the soft X-ray background comes from unresolved stars? I combined spectra of stars within 10 parsecs of the Sun to estimate their contribution.</p>
-            <div class="links">
-              <a href="assets/stellar-emission.webp">View full plot <svg><use href="#expand"/></svg></a>
-            </div>
-          </article>
-        </div>
+          <p class="links">
+            <a href="https://skyline1234.github.io/xray-sky/" target="_blank" rel="noopener">Explore the sky ↗</a>
+            <a href="https://github.com/skyline1234/xray-sky" target="_blank" rel="noopener">Source code ↗</a>
+          </p>
+          <p class="credit">X-rays: MPE/eROSITA_DE. Visible light: ESA/Gaia/DPAC, <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA 3.0 IGO</a>, adapted.</p>
         </div>
       </section>
-      <section id="research">
-        <div class="wrap">
+
+      <section class="tile sheet half" id="maps">
+        <a class="preview" href="assets/erosita.webp" data-caption="An eROSITA survey map in Galactic coordinates. The grid helps locate extended structures and individual X-ray sources.">
+          <img src="assets/erosita.webp" loading="lazy" alt="X-ray survey map overlaid with a Galactic coordinate grid">
+          <svg><use href="#expand"/></svg>
+        </a>
+        <h2>eROSITA X-ray Maps</h2>
+        <p>I developed a method that adjusts the smoothing scale across the sky to reveal faint, extended gas while preserving compact sources.</p>
+        <p class="links">
+          <a href="assets/oxygen.webp" data-caption="O VIII emission in the first eROSITA all-sky survey. This narrow energy band traces hot gas in the Milky Way.">View oxygen map</a>
+          <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...689A.328Z/abstract" target="_blank" rel="noopener">Paper ↗</a>
+        </p>
+      </section>
+
+      <section class="tile sheet half" id="stars">
+        <a class="preview" href="assets/stellar-emission.webp" data-caption="X-ray surface brightness increases with stellar mass surface density. The red line shows the trend across the sample.">
+          <img src="assets/stellar-emission.webp" loading="lazy" alt="X-ray surface brightness plotted against stellar mass surface density">
+          <svg><use href="#expand"/></svg>
+        </a>
+        <h2>Stellar X-ray Emission</h2>
+        <p>How much of the soft X-ray background comes from unresolved stars? I combined spectra of stars within 10 parsecs of the Sun to estimate their contribution.</p>
+        <p class="links"><a href="assets/stellar-emission.webp">View full plot</a></p>
+      </section>
+
+      <section class="tile sheet" id="research">
         <h2>Research Experience</h2>
-        <div class="entries">
         <div class="timeline-item">
           <div class="date">2020–2026</div>
           <div>
@@ -224,18 +226,12 @@
             <p>I studied variability in archival X-ray observations of compact objects. I used cross-correlation to measure time delays between signals and contributed to a successful proposal for space-based observations.</p>
           </div>
         </div>
-        </div>
-        </div>
+
       </section>
 
-      <section id="publications">
-        <div class="wrap">
+      <section class="tile sheet" id="publications">
         <h2>Selected Publications</h2>
-        <p class="figures">
-          <span><strong>23</strong> peer-reviewed publications</span>
-          <span><strong>4</strong> as first author</span>
-          <span><strong>1,400+</strong> citations</span>
-        </p>
+        <p class="figures"><span><strong>23</strong> peer-reviewed publications</span><span><strong>4</strong> as first author</span><span><strong>1,400+</strong> citations</span></p>
         <div class="publication">
           <div>
             <h3>The Average X-ray Spectrum of the Volume-Complete M and F, G, K type Stars Sample within 10 pc of the Sun</h3>
@@ -264,13 +260,11 @@
           </div>
           <a href="https://ui.adsabs.harvard.edu/abs/2020MNRAS.491.4802Z/abstract" target="_blank" rel="noopener">ADS ↗</a>
         </div>
-        </div>
+
       </section>
 
-      <section id="education">
-        <div class="wrap">
+      <section class="tile sheet half" id="education">
         <h2>Education</h2>
-        <div class="entries">
         <div class="timeline-item">
           <div class="date">2026</div>
           <div>
@@ -295,38 +289,11 @@
             <div class="institution">Nanjing University</div>
           </div>
         </div>
-        </div>
-        </div>
+
       </section>
 
-      <section id="skills">
-        <div class="wrap">
-        <h2>Technical Skills</h2>
-        <div class="skills">
-        <div class="skill-group">
-          <h3>Programming</h3>
-          <p>Python, C/C++, Shell, IDL, SQL, MATLAB, LaTeX, JavaScript, Three.js, GLSL</p>
-        </div>
-        <div class="skill-group">
-          <h3>Data Analysis &amp; Modelling</h3>
-          <p>Large-scale Data Processing, Statistics, Image Processing, Signal Processing, Physical Modelling, Data Visualisation</p>
-        </div>
-        <div class="skill-group">
-          <h3>Scientific Software &amp; Workflows</h3>
-          <p>Linux / Unix, Git, CMake, Docker, eSASS, CIAO, HEASoft, XSPEC, FITS</p>
-        </div>
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <p>Chinese — Native, English — Fluent, German — B1</p>
-        </div>
-        </div>
-        </div>
-      </section>
-
-      <section id="awards">
-        <div class="wrap">
+      <section class="tile sheet half" id="awards">
         <h2>Honours &amp; Awards</h2>
-        <div class="entries">
         <div class="timeline-item">
           <div class="date">2026</div>
           <div>
@@ -355,17 +322,12 @@
             <div class="detail">Nanjing University</div>
           </div>
         </div>
-        </div>
-        </div>
+
       </section>
     </div>
   </main>
-  <footer>
-    <div class="wrap">
-      <span>© <span id="year"></span> Xueying Zheng</span>
-      <a href="#about">Back to top ↑</a>
-    </div>
-  </footer>
+  <footer>© <span id="year"></span> Xueying Zheng</footer>
+  <a class="up" href="#top" aria-label="Back to top">↑</a>
 
   <dialog aria-labelledby="caption">
     <button class="dismiss" aria-label="Close figure" type="button" autofocus><svg><use href="#close"/></svg></button>
