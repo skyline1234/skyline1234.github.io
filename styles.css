@@ -38,10 +38,10 @@ a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness:
 .tile.lit::before { background: #3578c4; opacity: .25 }
 .tile > img, .tile .waves, .tile .scan, .axes { transition: filter .7s }
 .tile > img, .tile .waves { filter: invert(1) hue-rotate(180deg) brightness(1.5) saturate(.8) }
-.tile > img:is([src*="maps"], [src*="venus"], [src*="travels"]) { filter: none }
+.tile > img:is([src*="maps"], [src*="venus"], [src*="travels"], [src*="home"]) { filter: none }
 .lit > .scan, .lit > .axes { filter: brightness(1.25) }
 .lit > img, .lit .waves { filter: invert(1) hue-rotate(180deg) brightness(1.9) saturate(.9) }
-.lit > img:is([src*="maps"], [src*="venus"], [src*="travels"]) { filter: brightness(1.15) }
+.lit > img:is([src*="maps"], [src*="venus"], [src*="travels"], [src*="home"]) { filter: brightness(1.15) }
 .lit::before, .lit > img, .lit .waves, .lit > .scan, .lit > .axes { transition-duration: .3s }
 
 /* Slate blue ground of some drawings */
@@ -107,13 +107,15 @@ a.tile:hover { translate: 0 -3px }
   .skills h2 { margin: 6px 0; font-size: 34px }
   .skills dd { margin-bottom: 6px }
   .travels { grid-area: 6 / 4 / 7 / 5 }
-  .sky { padding: 28px 20px 24px }
+  .home { grid-area: 8 / 1 / 9 / 2 }
+  .sky { grid-row-end: 8; padding: 20px 20px 14px }
+  .sky .disc { width: 80%; margin: 0 auto }
   /* The free height is shared out between the disc, the waves and the title. */
   .sky .lights { flex: 1; display: flex; flex-direction: column }
   .sky .waves { margin-top: auto }
   .sky .sides { margin-bottom: auto }
   .sky h2 { margin-top: 0; font-size: clamp(28px, 2.45vw, 35px); white-space: nowrap }
-  .sky > p { margin-top: 9px; font-size: 19px }
+  .sky > p { margin-top: 5px; font-size: 18px }
   a.papers b { font-size: 31px }
   a.small { padding: 18px 26px 18px }
 }
@@ -123,6 +125,8 @@ a.tile:hover { translate: 0 -3px }
   a.cloud p { font-size: 15.5px }
 }
 .travels img { height: 88% }
+a.home { padding-block: 9px 18px }
+.home .name { width: min-content }
 .waves { width: 100%; margin-top: 16px }
 .sides { display: flex; justify-content: space-around; font-size: 17px; margin-top: 4px }
 
@@ -277,7 +281,7 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
   .skills dl { align-self: start }
   .sky { gap: 14px }
   .cloud { min-height: 360px }
-  .travels { order: 1; grid-column: 1 / -1 }
+  .travels, .home { order: 1 }
   .small { height: 128px }
   .sheet { padding: 40px }
   .split, #xray-sky { grid-template-columns: minmax(0, 1fr); gap: 28px }
@@ -304,6 +308,7 @@ dialog > img { width: 100%; max-height: calc(100dvh - 190px); object-fit: contai
   .small img { flex: 1; min-height: 0; width: 100%; max-width: none; object-position: 50% 50% }
   .name { font-size: 21px; text-align: center }
   .papers .name { flex: none; font-size: 16px }
+  .home .name { width: auto }
   .papers b { display: inline; font-size: 23px }
   .atlas { padding: 34px 22px 28px }
   .atlas h2 { font-size: 28px }
