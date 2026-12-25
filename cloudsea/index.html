@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CloudSea · Wank 云海预报</title>
   <meta name="description" content="Wank 云海预报与山谷逐小时天气。Sea of clouds forecast for Wank in the Bavarian Alps.">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script defer src="forecast.js?v=8"></script>
-  <script defer src="calendar.js?v=8"></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script defer src="forecast.js?v=10"></script>
+  <script defer src="calendar.js?v=10"></script>
   <script defer src="page.js?v=7"></script>
 </head>
 <body>
@@ -57,13 +57,22 @@
         <h2 id="calendar-title"></h2>
         <select id="year"></select>
       </div>
-      <div id="totals"></div>
+      <table id="totals" aria-describedby="metric-note"></table>
+      <p id="metric-note"></p>
       <div class="calendar-scroll">
         <div id="days"></div>
       </div>
       <div id="legend"></div>
       <p id="day-detail" aria-live="polite"></p>
       <p id="rules"></p>
+      <figure class="visibility-example">
+        <a href="wank-20261225-1310.jpg"><img id="visibility-photo" src="wank-20261225-1310.jpg" width="1200" height="675" loading="lazy" alt="Wank"></a>
+        <figcaption>
+          <strong id="visibility-title"></strong>
+          <p id="visibility-note"></p>
+          <a href="https://www.foto-webcam.eu/webcam/wank/2026/12/25/1310">Wankhaus · <time datetime="2026-12-25T13:10:00+01:00">2026-12-25 13:10 CET</time> · Foto-Webcam ↗</a>
+        </figcaption>
+      </figure>
     </section>
     <details>
       <summary id="how"></summary>

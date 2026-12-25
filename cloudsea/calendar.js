@@ -28,7 +28,7 @@ function renderCalendar() {
     falseAlarm: t('预测有云海，实际未出现','Predicted a cloud sea but none occurred'),
     miss: t('预测无云海，实际出现','Predicted no cloud sea but one occurred'),
     pending: t('等待观测结束或照片识别完成','Awaiting observations or image analysis'),
-    inconclusive: t('全天没有可判断的照片','No usable photos for this day'),
+    inconclusive: t('全天没有可判断的照片，可能有大雾或冰雪覆盖镜头','No usable photos all day, possibly due to dense fog or ice and snow on the lens'),
     empty: t('当天没有预测记录','No forecast for this day')
   }
   const official = t('正式预报','Issued forecasts')
@@ -36,17 +36,44 @@ function renderCalendar() {
   const counts = Object.fromEntries(Object.keys(labels).map(key=>[key,0]))
   const totals = el('totals')
   totals.replaceChildren()
+  totals.setAttribute('aria-label',year+t(' 年云海预报表现',' cloud sea forecast performance'))
+  const header = totals.createTHead().insertRow()
+  for (const title of t(['来源','准确率','精确率','召回率'],['Source','Accuracy','Precision','Recall'])) {
+    const th = document.createElement('th')
+    th.scope = 'col'
+    th.textContent = title
+    header.append(th)
+  }
+  const body = totals.createTBody()
   for (const [source,records] of [[official,live],[replay,backtest]]) {
     const results = Object.entries(records).filter(([date])=>date.startsWith(String(year)))
     if (!results.length) continue
-    const verified = results.filter(([,kind])=>['hit','clear','miss','falseAlarm'].includes(kind))
-    const correct = verified.filter(([,kind])=>kind==='hit'||kind==='clear').length
-    const n = verified.length
-    const summary = n ? t(`正确 ${correct} / ${n} 天`,`${correct} / ${n} days correct`)+` (${(100*correct/n).toFixed(1)}%)` : t('暂无已验证记录','No verified days yet')
-    const span = document.createElement('span')
-    span.textContent = source+' · '+summary
-    totals.append(span)
+    const count = key => results.filter(([,kind])=>kind===key).length
+    const hit = count('hit'), clear = count('clear'), miss = count('miss'), falseAlarm = count('falseAlarm')
+    const row = body.insertRow()
+    const label = document.createElement('th')
+    label.scope = 'row'
+    label.textContent = source
+    row.append(label)
+    function rate(n,d) {
+      const cell = row.insertCell()
+      if (!d) {
+        cell.textContent = t('暂无','N/A')
+        return
+      }
+      cell.textContent = (100*n/d).toFixed(1)+'%'
+      const fraction = document.createElement('small')
+      fraction.textContent = n+' / '+d
+      cell.append(fraction)
+    }
+    rate(hit+clear,hit+clear+miss+falseAlarm)
+    rate(hit,hit+falseAlarm)
+    rate(hit,hit+miss)
   }
+  el('metric-note').textContent = t(
+    '精确率表示强烈推荐的日子里有多少真的出现了云海。召回率表示实际有云海的日子里有多少被提前强烈推荐。',
+    'Precision is the share of strong recommendations that saw a cloud sea. Recall is the share of cloud sea days that received a strong recommendation.'
+  )
 
   const start = Date.UTC(year,0,1)
   const offset = (new Date(start).getUTCDay()+6)%7
@@ -82,7 +109,7 @@ function renderCalendar() {
     }
     const kind = live[key] || backtest[key] || 'empty'
     counts[kind]++
-    const source = live[key] ? official : backtest[key] ? replay : ''
+    const source = key==='2026-12-22' && backtest[key] ? t('历史回测（固定模型回放）','Backtest (fixed-model replay)') : live[key] ? official : backtest[key] ? replay : ''
     const button = document.createElement('button')
     button.dataset.kind = kind
     button.dataset.date = key
@@ -114,12 +141,18 @@ function renderCalendar() {
     span.append(swatch, name+(kind==='empty'?'':' '+counts[kind]))
     return span
   }))
+  el('visibility-title').textContent = t('无法验证 · 镜头遮挡示例','Inconclusive · Obstructed webcam view')
+  el('visibility-photo').alt = t('Wank 摄像头画面一片灰白，无法看清山谷。点击查看原图。','A grey haze obscures the valley at Wank. Open the full photo.')
+  el('visibility-note').textContent = t(
+    '山顶大雾或镜头被冰雪覆盖时，可能看不清山谷。只有全天都没有可判断的照片，日历才会显示斜纹。示例照片仅展示一个时刻的画面。',
+    'Dense fog or ice and snow on the lens can hide the valley. Stripes mean no photo was usable all day. This example shows a single moment.'
+  )
   el('rules').textContent = t(
-    '黄色表示实际有云海，灰色表示实际无云海。✓ 表示预测正确，× 表示预测错误。仅强烈推荐算预测有云海，其余均算预测无云海。每半小时采样一次，连续 3 张出现云海才算有云海。观测结束后，只要有一张可判断的照片，未达到这个标准就算无云海。全天没有可判断的照片才标为无法验证。准确率只统计已验证的预报。',
-    'Yellow means a cloud sea occurred, grey means none. ✓ marks a correct forecast and × an error. Only a strong recommendation predicts a cloud sea. A cloud sea must appear in three consecutive half-hour samples. Once observations are complete, any day with at least one usable photo but no such sequence counts as no cloud sea. Only days with no usable photos are inconclusive. Accuracy includes verified forecasts only.'
+    '黄色表示实际有云海，灰色表示实际无云海。✓ 表示预测正确，× 表示预测错误。仅强烈推荐算预测有云海，其余均算预测无云海。每半小时采样一次，连续 3 张出现云海才算有云海。观测结束后，只要有一张可判断的照片，未达到这个标准就算无云海。三项指标只统计已验证的预报。',
+    'Yellow means a cloud sea occurred, grey means none. ✓ marks a correct forecast and × an error. Only a strong recommendation predicts a cloud sea. A cloud sea must appear in three consecutive half-hour samples. Once observations are complete, any day with at least one usable photo but no such sequence counts as no cloud sea. All three metrics use verified forecasts only.'
   )
   if(year===2026) el('rules').textContent += t(
-    ' 1 月 1 日至 12 月 21 日为历史回测，12 月 23 日起为正式预报。',
-    ' Jan 1–Dec 21 is a historical backtest. Issued forecasts start Dec 23.'
+    ' 1 月 1 日至 12 月 21 日为滚动回测，12 月 22 日为固定模型回放，12 月 23 日起为正式预报。',
+    ' The backtest covers Jan 1–Dec 21 with a rolling model and Dec 22 with a fixed model. Issued forecasts start Dec 23.'
   )
 }
