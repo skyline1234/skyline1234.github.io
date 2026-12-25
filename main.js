@@ -124,3 +124,25 @@ bands.forEach(button => button.addEventListener('click', async () => {
   // A slower download must not replace a later choice.
   if (button.getAttribute('aria-pressed') === 'true') xray.src = map.src
 }))
+
+// The sheet under the cursor turns see-through, also when scrolling brings a new one there.
+const pointer = { x: -1, y: -1 }
+let clearSheet
+function findSheet() {
+  const sheet = pointer.x < 0 ? null : document.elementFromPoint(pointer.x, pointer.y)?.closest('.tile')
+  if (sheet === clearSheet) return
+  clearSheet?.classList.remove('clear-sheet')
+  sheet?.classList.add('clear-sheet')
+  clearSheet = sheet
+}
+addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch') return
+  pointer.x = event.clientX
+  pointer.y = event.clientY
+  findSheet()
+}, { passive: true })
+addEventListener('scroll', findSheet, { passive: true })
+root.addEventListener('pointerleave', () => {
+  pointer.x = -1
+  findSheet()
+})

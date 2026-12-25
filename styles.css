@@ -23,11 +23,31 @@ a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness:
 
 /* One sheet of paper with the same map border everywhere */
 .tile {
+  color: var(--ink);
   position: relative;
+  isolation: isolate;
   padding: 30px;
-  background: #f1e7d0 url(assets/plates/paper.webp) var(--at, 0 0) / 900px;
-  box-shadow: inset 0 0 22px #8a623026, 0 1px 2px #000, 0 12px 28px #000a;
+  box-shadow: 0 1px 2px #000, 0 12px 28px #000a;
 }
+.tile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #f1e7d0 url(assets/plates/paper.webp) var(--at, 0 0) / 900px;
+  box-shadow: inset 0 0 22px #8a623026;
+  transition: opacity .9s ease-out;
+}
+/* The sheet under the cursor turns into a star chart: the paper clears and the ink turns light.
+   main.js sets .clear-sheet, also while scrolling. It closes more slowly than it opens. */
+.tile { transition: color .7s, translate .25s }
+.tile::after, .tile > img, .tile .orbits, .tile .waves { transition: filter .7s }
+.clear-sheet { --ink: #f3ead2; --soft: #d8cdb4; --link: #f0b98a; color: var(--ink); transition-duration: .3s, .25s }
+.clear-sheet::before { opacity: .07; transition-duration: .3s }
+.clear-sheet::after, .clear-sheet > img, .clear-sheet .waves { filter: invert(1) hue-rotate(180deg) brightness(1.5) saturate(.8); transition-duration: .3s }
+.clear-sheet > img, .clear-sheet .orbits { mix-blend-mode: normal }
+.clear-sheet > img:is([src*="maps"], [src*="venus"]) { filter: none }
+
 .tile::after {
   content: "";
   position: absolute;
@@ -51,8 +71,8 @@ a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness:
   margin: 0 auto;
   padding: max(24px, (100svh - 1042px) / 2) 0 24px;
 }
-a.tile { color: inherit; text-decoration: none; transition: translate .25s, box-shadow .25s }
-a.tile:hover { translate: 0 -3px; box-shadow: inset 0 0 22px #8a623026, 0 2px 3px #000, 0 20px 36px #000 }
+a.tile { text-decoration: none }
+a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
 .intro { grid-area: 1 / 1 / 5 / 4; display: flex; flex-direction: column; justify-content: center; padding: 40px 76px }
 .intro h1 { font-size: clamp(44px, 7.4vw, 92px); line-height: 1; letter-spacing: -.005em }
 .intro p { text-wrap: balance; margin-top: 22px; font-size: clamp(21px, 2.3vw, 28px); line-height: 1.3 }
@@ -127,10 +147,11 @@ a.tile:hover { translate: 0 -3px; box-shadow: inset 0 0 22px #8a623026, 0 2px 3p
 .photo:is(:hover, :focus-visible) .day.clear { opacity: 1 }
 .late .photo:is(:hover, :focus-visible) .day.clear { opacity: 0 }
 .late .photo:is(:hover, :focus-visible) .dark.clear { opacity: 1 }
-.outlook { margin-top: 18px; border-top: 1px solid #14131a66 }
-.outlook div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #14131a66 }
+.outlook { margin-top: 18px; border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent) }
+.outlook div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent) }
 .outlook dt { font-style: italic }
 .outlook .strong { color: #1d5a4c }
+.clear-sheet .outlook .strong { color: #9fd0bd }
 .outlook .none { color: var(--soft) }
 
 .gallery-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; margin-bottom: 14px }
@@ -145,10 +166,10 @@ a.tile:hover { translate: 0 -3px; box-shadow: inset 0 0 22px #8a623026, 0 2px 3p
 .bands { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
 .bands p { flex: 1 0 100%; font-style: italic }
 .bands button, .viewer button, .dismiss { font: inherit; font-size: 17px; color: inherit; min-height: 40px; padding: 4px 14px; border: 1px solid var(--ink); background: none; cursor: pointer }
-.bands button:hover { background: #14131a14 }
+.bands button:hover { background: color-mix(in srgb, var(--ink) 9%, transparent) }
 .bands button[aria-pressed="true"] { background: #1b2c48; color: #f3ead2 }
 
-.timeline-item { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 28px; padding: 20px 0; border-top: 1px solid #14131a66 }
+.timeline-item { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 28px; padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent) }
 .timeline-item:last-child, .publication:last-child { padding-bottom: 0 }
 .half .timeline-item { grid-template-columns: 100px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0 }
 .date { font: 23px/1.22 "Fell Title", "Fell", serif; color: var(--link) }
@@ -157,7 +178,7 @@ a.tile:hover { translate: 0 -3px; box-shadow: inset 0 0 22px #8a623026, 0 2px 3p
 .timeline-item p { margin-top: 8px; max-width: 72ch }
 .figures { display: flex; flex-wrap: wrap; gap: 8px 52px; margin-bottom: 24px }
 .figures strong { font: 400 46px/1 "Fell Title", "Fell", serif; margin-right: 6px }
-.publication { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; padding: 16px 0; border-top: 1px solid #14131a66 }
+.publication { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent) }
 .publication > a { flex: none; font-style: italic }
 .publication strong { font-weight: 400; color: var(--ink) }
 
