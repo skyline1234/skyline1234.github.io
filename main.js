@@ -192,27 +192,45 @@ root.addEventListener('pointerleave', () => {
   all.forEach(tile => sized.observe(tile))
 }
 
-/* Now and then a very thin shooting star crosses the sky behind the sheets. */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+/* Every few seconds a thin shooting star crosses the sky behind the sheets. Paper hides the sky, so each star takes the
+   most open of several random paths: the name, sheets that are star charts, and the space around the page.
+   The stars are thin, short and rare, so they also run when the visitor's system asks for reduced motion. */
+{
   const sky = document.querySelector('.night')
   const between = (a, b) => a + Math.random() * (b - a)
+  const openness = ({ x, y, turn, travel, length }) => {
+    let open = 0
+    for (let step = 1; step <= 12; step++) {
+      const way = travel * step / 13 + length * .7, px = x + Math.cos(turn) * way, py = y + Math.sin(turn) * way
+      if (px < 0 || py < 0 || px >= innerWidth || py >= innerHeight) continue
+      const sheet = document.elementFromPoint(px, py)?.closest('.tile')
+      if (!sheet || sheet.classList.contains('intro') !== sheet.classList.contains('lit')) open++
+    }
+    return open
+  }
   const shoot = () => {
-    if (!document.hidden) {
-      const star = document.createElement('i'), length = between(90, 230), travel = between(260, 620)
-      const turn = between(147, 153)                 // like one meteor shower: all fall to the lower left
+    if (!document.hidden && !document.querySelector('dialog[open]')) {
+      const paths = Array.from({ length: 24 }, () => ({
+        x: between(.05, 1.1) * innerWidth, y: between(-.05, .8) * innerHeight,
+        turn: between(147, 153) * Math.PI / 180,       // like one meteor shower: all fall to the lower left
+        travel: between(.2, .42) * Math.max(innerWidth, 700), length: between(120, 240)
+      }))
+      const path = paths.map(p => [openness(p), p]).sort((a, b) => b[0] - a[0])[0][1]
+      const star = document.createElement('i')
       star.className = 'shooting-star'
-      star.style.cssText = `left:${between(22, 104)}%;top:${between(0, 65)}%;width:${length}px`
-      const at = (x, grow) => `rotate(${turn}deg) translateX(${x}px) scaleX(${grow})`
+      star.style.cssText = `left:${path.x}px;top:${path.y}px;width:${path.length}px`
+      const at = (x, grow) => `rotate(${path.turn}rad) translateX(${x}px) scaleX(${grow})`
       sky.append(star)
       star.animate([
-        { transform: at(0, .1), opacity: 0 },
-        { transform: at(travel * .3, 1), opacity: between(.55, .95), offset: .3 },
-        { transform: at(travel, .5), opacity: 0 }
-      ], { duration: between(650, 1300), easing: 'cubic-bezier(.3, .1, .6, 1)' }).onfinish = () => star.remove()
+        { transform: at(0, .15), opacity: 0 },
+        { transform: at(path.travel * .15, .8), opacity: 1, offset: .15 },
+        { transform: at(path.travel * .7, 1), opacity: 1, offset: .7 },
+        { transform: at(path.travel, .6), opacity: 0 }
+      ], { duration: between(1000, 1700), easing: 'cubic-bezier(.3, .2, .7, 1)' }).onfinish = () => star.remove()
     }
-    setTimeout(shoot, between(12000, 55000))
+    setTimeout(shoot, between(4000, 12000))
   }
-  setTimeout(shoot, between(4000, 14000))
+  setTimeout(shoot, 2000)
 }
 
 /* All text, redrawn as an old engraving prints it: slightly soft edges and uneven ink. */

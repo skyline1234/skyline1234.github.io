@@ -14,7 +14,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 20px; background: #050609 }
 body { margin: 0; color: var(--ink); font: 19px/1.42 "Gill", "Gillius", Calibri, sans-serif; letter-spacing: .03em; word-spacing: -.05em; -webkit-text-stroke: .018em; overflow-x: clip }
 .night { position: fixed; inset: 0; z-index: -1; background: #050609 url(assets/plates/night.webp) center / cover }
-.shooting-star { position: absolute; height: 1px; transform-origin: 0 50%; border-radius: 1px; background: linear-gradient(90deg, transparent, #cfdcf055 45%, #fffaf0) }
+.shooting-star { position: absolute; height: 1.5px; transform-origin: 0 50%; border-radius: 2px; background: linear-gradient(90deg, transparent, #cfdcf080 50%, #fffaf0 92%); filter: drop-shadow(0 0 2px #dfe9ffb0) }
 .icons { position: absolute; width: 0; height: 0 }
 img, svg { display: block }
 h1, h2, h3, p, dl, dd, figure { margin: 0 }
