@@ -125,15 +125,15 @@ bands.forEach(button => button.addEventListener('click', async () => {
   if (button.getAttribute('aria-pressed') === 'true') xray.src = map.src
 }))
 
-// The sheet under the cursor turns see-through, also when scrolling brings a new one there.
+// The sheet under the cursor changes between paper and star chart, also when scrolling brings a new one there.
 const pointer = { x: -1, y: -1 }
-let clearSheet
+let litSheet
 function findSheet() {
   const sheet = pointer.x < 0 ? null : document.elementFromPoint(pointer.x, pointer.y)?.closest('.tile')
-  if (sheet === clearSheet) return
-  clearSheet?.classList.remove('clear-sheet')
-  sheet?.classList.add('clear-sheet')
-  clearSheet = sheet
+  if (sheet === litSheet) return
+  litSheet?.classList.remove('lit')
+  sheet?.classList.add('lit')
+  litSheet = sheet
 }
 addEventListener('pointermove', event => {
   if (event.pointerType === 'touch') return

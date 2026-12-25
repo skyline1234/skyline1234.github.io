@@ -38,15 +38,17 @@ a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness:
   box-shadow: inset 0 0 22px #8a623026;
   transition: opacity .9s ease-out;
 }
-/* The sheet under the cursor turns into a star chart: the paper clears and the ink turns light.
-   main.js sets .clear-sheet, also while scrolling. It closes more slowly than it opens. */
-.tile { transition: color .7s, translate .25s }
+/* Sheets let a quarter of the sky through. Under the cursor they turn into star charts: the paper clears and
+   the ink turns light. The name does the opposite. main.js sets .lit, also while scrolling. */
+.tile { --soft: #372f27; --link: #672a0f; transition: color .7s, translate .25s }
+.tile::before { opacity: .75 }
 .tile::after, .tile > img, .tile .orbits, .tile .waves { transition: filter .7s }
-.clear-sheet { --ink: #f3ead2; --soft: #d8cdb4; --link: #f0b98a; color: var(--ink); transition-duration: .3s, .25s }
-.clear-sheet::before { opacity: .07; transition-duration: .3s }
-.clear-sheet::after, .clear-sheet > img, .clear-sheet .waves { filter: invert(1) hue-rotate(180deg) brightness(1.5) saturate(.8); transition-duration: .3s }
-.clear-sheet > img, .clear-sheet .orbits { mix-blend-mode: normal }
-.clear-sheet > img:is([src*="maps"], [src*="venus"]) { filter: none }
+:is(.intro:not(.lit), .lit:not(.intro)) { --ink: #f3ead2; --soft: #d8cdb4; --link: #f0b98a }
+:is(.intro:not(.lit), .lit:not(.intro))::before { opacity: .07 }
+:is(.intro:not(.lit), .lit:not(.intro))::after, :is(.intro:not(.lit), .lit:not(.intro)) > img, :is(.intro:not(.lit), .lit:not(.intro)) .waves { filter: invert(1) hue-rotate(180deg) brightness(1.5) saturate(.8) }
+:is(.intro:not(.lit), .lit:not(.intro)) > img, :is(.intro:not(.lit), .lit:not(.intro)) .orbits { mix-blend-mode: normal }
+:is(.intro:not(.lit), .lit:not(.intro)) > img:is([src*="maps"], [src*="venus"]) { filter: none }
+.lit, .lit::before, .lit::after, .lit > img, .lit .waves { transition-duration: .3s }
 
 .tile::after {
   content: "";
@@ -151,7 +153,7 @@ a.tile:hover { translate: 0 -3px; box-shadow: 0 2px 3px #000, 0 20px 36px #000 }
 .outlook div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent) }
 .outlook dt { font-style: italic }
 .outlook .strong { color: #1d5a4c }
-.clear-sheet .outlook .strong { color: #9fd0bd }
+.lit .outlook .strong { color: #9fd0bd }
 .outlook .none { color: var(--soft) }
 
 .gallery-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; margin-bottom: 14px }
