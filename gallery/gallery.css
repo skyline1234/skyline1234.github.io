@@ -49,14 +49,6 @@ figure { margin: 0; scroll-margin-top: 6vh }
 #chair { grid-column: 2 / 11 }
 #wave { grid-column: 13 / 25; align-self: center }
 #gate { grid-column: 5 / 21 }
-#cotton { grid-column: 2 / 11 }
-#pixels {
-  grid-column: 14 / 25;
-  align-self: center;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5%;
-}
 .picture { display: block; cursor: zoom-in }
 img { display: block; width: 100%; height: auto }
 figcaption {
@@ -94,7 +86,6 @@ dialog button { position: absolute; font-size: 26px; line-height: 1 }
   figure { width: 100% }
   #steps, #chair { width: 88%; margin: 0 }
   #steps { align-self: end }
-  #cotton { width: 76%; align-self: center }
   figcaption { margin-top: 8px; font-size: 12px }
   dialog img { max-width: 100%; max-height: calc(100dvh - 128px) }
   .prev, .next { bottom: max(10px, env(safe-area-inset-bottom)) }
